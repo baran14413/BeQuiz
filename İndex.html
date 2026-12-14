@@ -1,0 +1,2586 @@
+```html
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeQuiz — Made by BeStudio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#090a0f',
+            panel: '#0f121b',
+            card: '#141926',
+            hairline: '#232b40',
+            volt: '#00f0d8',
+            ember: '#ff5c38',
+            gold: '#ffb020',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-void: #090a0f;
+      --bg-panel: #0f121b;
+      --bg-card: #141926;
+      --accent-volt: #00f0d8;
+      --accent-ember: #ff5c38;
+      --accent-gold: #ffb020;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-void);
+      color: #f5f7fb;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 216, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 92, 56, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 88% 10%, rgba(0, 240, 216, 0.12), transparent 36%),
+        radial-gradient(circle at 12% 90%, rgba(255, 92, 56, 0.12), transparent 38%);
+      background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+    }
+
+    .stamp-tilt-left {
+      transform: rotate(-2.5deg);
+    }
+
+    .stamp-tilt-right {
+      transform: rotate(2.5deg);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim-enter {
+      animation: fadeSlideUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes tickerRun {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerRun 28s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hide main app modules, live stats, and sticky bar until profile onboarding is complete */
+    body.onboarding-active #topTicker,
+    body.onboarding-active #moduleBar,
+    body.onboarding-active #appMain,
+    body.onboarding-active #creditFooter,
+    body.onboarding-active #pinnedBar,
+    body.onboarding-active #headerLiveStats,
+    body.onboarding-active #headerControls {
+      display: none !important;
+    }
+
+    body.onboarding-active #onboardingScreen {
+      position: static !important;
+      inset: auto !important;
+      display: block !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      padding: 1rem 0.75rem 2.5rem !important;
+    }
+
+    @media (min-width: 640px) {
+      body.onboarding-active #onboardingScreen {
+        padding: 1.5rem 1.5rem 3rem !important;
+      }
+    }
+
+    .svg-avatar-frame svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="onboarding-active min-h-screen flex flex-col justify-between selection:bg-[#00f0d8] selection:text-[#090a0f]">
+
+  <!-- TOP EDITORIAL PRESS TICKER (ACTIVE APP MODE) -->
+  <div id="topTicker" class="w-full border-b border-[#00f0d8]/30 bg-[#0f121b] py-1.5 overflow-hidden select-none">
+    <div class="ticker-track font-mono text-[11px] tracking-wider text-[#00f0d8]">
+      <span class="px-6">/// BEQUIZ — MADE BY BESTUDIO</span>
+      <span class="px-6 text-[#ff5c38]">★ PROSEDÜREL & KOMBINATORYAL SORU MOTORU</span>
+      <span class="px-6">/// 50 ÖZGÜN SVG AVATAR KİMLİĞİ</span>
+      <span class="px-6 text-[#ffb020]">◆ CEVAP SONRASI ANINDA İLERLE / SONRAKİ →</span>
+      <span class="px-6">/// BEQUIZ — MADE BY BESTUDIO</span>
+      <span class="px-6 text-[#ff5c38]">★ PROSEDÜREL & KOMBINATORYAL SORU MOTORU</span>
+      <span class="px-6">/// 50 ÖZGÜN SVG AVATAR KİMLİĞİ</span>
+      <span class="px-6 text-[#ffb020]">◆ CEVAP SONRASI ANINDA İLERLE / SONRAKİ →</span>
+    </div>
+  </div>
+
+  <!-- HEADER BAR (ALWAYS SHOWS BEQUIZ + MADE BY BESTUDIO) -->
+  <header id="appHeader" class="w-full border-b border-[#232b40] bg-[#090a0f]/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-2xl sm:text-4xl font-black tracking-tighter text-[#00f0d8] leading-none">
+              BeQuiz<span class="text-[#ff5c38]">.</span>
+            </span>
+            <span class="stamp-tilt-left inline-block border border-[#ff5c38] bg-[#ff5c38]/15 px-1.5 py-0.5 font-mono text-[10px] font-extrabold uppercase text-[#ff5c38]">
+              LAB
+            </span>
+          </div>
+          <div class="font-mono text-[11px] font-bold tracking-wide text-[#ffb020] mt-0.5">
+            Made by BeStudio
+          </div>
+        </div>
+
+        <!-- Active User Pill (Hidden during onboarding) -->
+        <div id="headerLiveStats" class="hidden sm:flex items-center gap-3 pl-3 border-l border-[#232b40]">
+          <button type="button" onclick="openProfileModal('profile')" class="flex items-center gap-2.5 px-2.5 py-1.5 border border-[#232b40] hover:border-[#00f0d8] bg-[#0f121b] transition text-left">
+            <div id="hdrAvatarWrap" class="svg-avatar-frame w-9 h-9 shrink-0 border border-[#00f0d8]/60 bg-[#090a0f] overflow-hidden"></div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="hdrNick" class="font-mono text-xs font-extrabold text-white truncate max-w-[140px]">-</span>
+                <span id="hdrAvCode" class="font-mono text-[10px] text-[#ff5c38]">#01</span>
+              </div>
+              <div class="flex items-center gap-2 font-mono text-[10px] text-slate-400">
+                <span id="hdrLv" class="text-[#00f0d8] font-bold">LV.1</span>
+                <span>•</span>
+                <span id="hdrXp" class="text-[#ffb020] font-bold">0 XP</span>
+                <span>•</span>
+                <span id="hdrStreak" class="text-[#ff5c38] font-bold">SERİ 0</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Controls (Hidden during onboarding) -->
+      <div id="headerControls" class="flex items-center gap-2">
+        <button type="button" onclick="openProfileModal('profile')" class="px-2.5 py-2 border border-[#232b40] hover:border-[#00f0d8] bg-[#0f121b] font-mono text-[11px] font-bold text-slate-200 transition">
+          PROFİL / AVATAR
+        </button>
+        <button type="button" onclick="openProfileModal('session')" class="px-2.5 py-2 border border-[#00f0d8]/40 bg-[#00f0d8]/10 hover:bg-[#00f0d8]/20 font-mono text-[11px] font-bold text-[#00f0d8] transition">
+          <span id="hdrHashBadge">HASH</span>
+        </button>
+        <button type="button" onclick="toggleAudio()" class="px-2.5 py-2 border border-[#232b40] hover:border-[#ffb020] bg-[#0f121b] font-mono text-[11px] font-bold text-slate-200 transition">
+          <span id="audioBtnLabel">SES: AÇIK</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MODULE TABS 01-05 (Hidden during onboarding) -->
+    <nav id="moduleBar" aria-label="Modüller" class="max-w-6xl mx-auto px-3 sm:px-6 border-t border-[#232b40] overflow-x-auto no-scrollbar">
+      <div class="flex items-stretch divide-x divide-[#232b40] min-w-max sm:min-w-0 sm:grid sm:grid-cols-5">
+        <button type="button" onclick="setModule('dilemma')" data-tab="dilemma" class="mod-tab py-2.5 px-4 sm:px-3 text-left transition">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-lg sm:text-xl font-black text-[#00f0d8]">01</span>
+            <span class="font-mono text-[10px] text-slate-400">KARAR</span>
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-white mt-0.5">İKİLEM</div>
+        </button>
+
+        <button type="button" onclick="setModule('iq')" data-tab="iq" class="mod-tab py-2.5 px-4 sm:px-3 text-left transition">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-lg sm:text-xl font-black text-[#ff5c38]">02</span>
+            <span class="font-mono text-[10px] text-slate-400">PROSEDÜREL</span>
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-white mt-0.5">BİLİŞSEL IQ</div>
+        </button>
+
+        <button type="button" onclick="setModule('archetype')" data-tab="archetype" class="mod-tab py-2.5 px-4 sm:px-3 text-left transition">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-lg sm:text-xl font-black text-[#ffb020]">03</span>
+            <span class="font-mono text-[10px] text-slate-400">5 ADIM</span>
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-white mt-0.5">ARKETİP</div>
+        </button>
+
+        <button type="button" onclick="setModule('signal')" data-tab="signal" class="mod-tab py-2.5 px-4 sm:px-3 text-left transition">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-lg sm:text-xl font-black text-[#00f0d8]">04</span>
+            <span class="font-mono text-[10px] text-slate-400">REFLEKS</span>
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-white mt-0.5">SİNYAL</div>
+        </button>
+
+        <button type="button" onclick="setModule('analytics')" data-tab="analytics" class="mod-tab py-2.5 px-4 sm:px-3 text-left transition">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-lg sm:text-xl font-black text-[#ff5c38]">05</span>
+            <span class="font-mono text-[10px] text-slate-400">TELEMETRİ</span>
+          </div>
+          <div class="font-extrabold text-xs sm:text-sm text-white mt-0.5">ANALİZ</div>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- FIRST-VISIT ONBOARDING SCREEN (ONLY NICKNAME + 50 DISTINCT SVG AVATARS + SAVE) -->
+  <section id="onboardingScreen" class="w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <div class="border border-[#00f0d8]/50 bg-[#0f121b] anim-enter">
+      <!-- Top Onboarding Header -->
+      <div class="p-4 sm:p-6 border-b border-[#232b40] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#00f0d8]">KİMLİK KAYDI</span>
+            <span class="stamp-tilt-right inline-block border border-[#ffb020] bg-[#ffb020]/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#ffb020]">
+              Made by BeStudio
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mt-1.5">
+            BeQuiz<span class="text-[#00f0d8]">.</span> — Takma Adını Gir & Avatarını Seç
+          </h1>
+        </div>
+        <button type="button" onclick="pickRandomOnboarding()" class="px-3.5 py-2 border border-[#ff5c38] bg-[#ff5c38]/15 hover:bg-[#ff5c38]/25 font-mono text-xs font-extrabold text-[#ff5c38] transition shrink-0">
+          🎲 RASTGELE SEÇ
+        </button>
+      </div>
+
+      <!-- Nickname Input + Selected Avatar Preview + Save Button -->
+      <div class="p-4 sm:p-6 border-b border-[#232b40] bg-[#090a0f]/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-4 flex items-center gap-3.5 p-3 border border-[#00f0d8]/45 bg-[#141926]">
+          <div id="onboardSelectedSvg" class="svg-avatar-frame w-16 h-16 shrink-0 border border-[#00f0d8] bg-[#090a0f]"></div>
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] text-[#ffb020]">SEÇİLEN AVATAR</div>
+            <div id="onboardSelectedName" class="font-extrabold text-sm sm:text-base text-white truncate">#01 • Vizör Alfa</div>
+            <div id="onboardSelectedGroup" class="font-mono text-[11px] text-[#00f0d8]">Siber</div>
+          </div>
+        </div>
+
+        <div class="md:col-span-8 space-y-2">
+          <label for="onboardNicknameInput" class="block font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#00f0d8]">
+            TAKMA AD (NICKNAME)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="onboardNicknameInput"
+              type="text"
+              maxlength="22"
+              placeholder="Takma adını yaz..."
+              onkeydown="if (event.key === 'Enter') saveOnboardingProfile()"
+              class="flex-1 px-4 py-3 bg-[#0f121b] border border-[#232b40] focus:border-[#00f0d8] outline-none font-mono text-sm font-bold text-white placeholder:text-slate-600"
+            />
+            <button type="button" onclick="saveOnboardingProfile()" class="px-6 py-3 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs sm:text-sm font-black uppercase tracking-wider transition shrink-0">
+              KAYDET VE GİR →
+            </button>
+          </div>
+          <p id="onboardError" class="font-mono text-xs text-[#ff5c38] hidden"></p>
+        </div>
+      </div>
+
+      <!-- 50 Avatar Selection Grid -->
+      <div class="p-4 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="font-extrabold text-[#ffb020]">50 ÖZGÜN AVATAR KÜTÜPHANESİ (#01 — #50)</span>
+          <span class="text-slate-400">Bir avatar seç</span>
+        </div>
+        <div id="onboardAvatarGrid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 max-h-[420px] overflow-y-auto p-2 border border-[#232b40] bg-[#090a0f]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN ACTIVE STAGE (HIDDEN DURING ONBOARDING) -->
+  <main id="appMain" class="w-full max-w-6xl mx-auto flex-1 px-3 sm:px-6 pt-5 sm:pt-7 pb-28"></main>
+
+  <!-- VISIBLE STUDIO CREDIT FOOTER (HIDDEN DURING ONBOARDING) -->
+  <div id="creditFooter" class="w-full border-t border-[#232b40] bg-[#0f121b] py-2.5 px-3 sm:px-6 mb-14 font-mono text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span><strong class="text-[#00f0d8]">BeQuiz</strong> — Prosedürel Zihin, İkilem & Telemetri Platformu</span>
+      <span class="text-[#ffb020] font-extrabold">Made by BeStudio</span>
+    </div>
+  </div>
+
+  <!-- PINNED BOTTOM ACTION BAR (HIDDEN DURING ONBOARDING) -->
+  <footer id="pinnedBar" class="fixed bottom-0 inset-x-0 z-40 border-t-2 border-[#00f0d8]/60 bg-[#090a0f]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div id="pinnedStatus" class="font-mono text-[11px] sm:text-xs text-slate-300 truncate">
+        <span class="text-[#00f0d8] font-extrabold">BeQuiz</span> • Made by BeStudio
+      </div>
+      <div id="pinnedActions" class="flex items-center gap-2 shrink-0"></div>
+    </div>
+  </footer>
+
+  <!-- PROFILE / AVATAR / COOKIE & SESSION MODAL -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-[#090a0f]/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-2xl border border-[#00f0d8]/50 bg-[#0f121b] anim-enter max-h-[90vh] overflow-y-auto">
+      <div class="p-4 border-b border-[#232b40] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <button type="button" onclick="setModalMode('profile')" id="modalTabProfile" class="px-3 py-1.5 font-extrabold border">PROFİL & 50 AVATAR</button>
+          <button type="button" onclick="setModalMode('session')" id="modalTabSession" class="px-3 py-1.5 font-extrabold border">ÇEREZ & HASH</button>
+        </div>
+        <button type="button" onclick="closeProfileModal()" class="px-3 py-1.5 border border-[#232b40] hover:border-[#ff5c38] font-mono text-xs font-bold text-slate-300 hover:text-[#ff5c38]">
+          KAPAT [X]
+        </button>
+      </div>
+      <div id="profileModalBody" class="p-4 sm:p-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-16 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastLabel" class="px-4 py-2.5 border border-[#00f0d8] bg-[#0f121b] font-mono text-xs font-bold text-[#00f0d8]"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIS & UTILITIES
+    // =========================================================================
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      play(freq, wave, duration, volume) {
+        if (!this.enabled) return;
+        try {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (_) {}
+      },
+      click() { this.play(540, 'triangle', 0.055, 0.035); },
+      success() {
+        this.play(660, 'sine', 0.065, 0.045);
+        setTimeout(() => this.play(990, 'sine', 0.1, 0.045), 60);
+      },
+      fail() { this.play(185, 'sawtooth', 0.11, 0.038); },
+      levelUp() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          setTimeout(() => this.play(f, 'triangle', 0.1, 0.05), idx * 65);
+        });
+      }
+    };
+
+    function randInt(min, max) {
+      const lo = Math.ceil(min);
+      const hi = Math.floor(max);
+      if (hi <= lo) return lo;
+      return Math.floor(Math.random() * (hi - lo + 1)) + lo;
+    }
+
+    function pickRandom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function shuffleList(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function notify(msg) {
+      const banner = document.getElementById('toastBanner');
+      const label = document.getElementById('toastLabel');
+      label.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__bqToastTimer);
+      window.__bqToastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function scrollTopSmooth() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 2. COOKIE & SESSION SIGNATURE STORAGE
+    // =========================================================================
+    const IdentityStore = {
+      setCookie(name, value, days = 180) {
+        try {
+          const maxAge = days * 86400;
+          document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; max-age=${maxAge}; path=/; SameSite=Lax`;
+        } catch (_) {}
+      },
+      getCookie(name) {
+        try {
+          const target = encodeURIComponent(name) + '=';
+          const items = document.cookie.split(';');
+          for (let i = 0; i < items.length; i++) {
+            const part = items[i].trim();
+            if (part.indexOf(target) === 0) {
+              return decodeURIComponent(part.substring(target.length));
+            }
+          }
+        } catch (_) {}
+        return null;
+      },
+      clearCookie(name) {
+        try {
+          document.cookie = `${encodeURIComponent(name)}=; max-age=0; path=/; SameSite=Lax`;
+        } catch (_) {}
+      },
+      createUid() {
+        const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+        const stamp = Date.now().toString(36).toUpperCase().slice(-4);
+        return `BQ-${stamp}-${rand}`;
+      },
+      computeSessionHash(uid) {
+        const nav = typeof navigator !== 'undefined' ? navigator : {};
+        const scr = typeof screen !== 'undefined' ? screen : { width: 0, height: 0 };
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        const raw = [
+          uid,
+          nav.language || 'tr',
+          nav.platform || 'web',
+          `${scr.width}x${scr.height}`,
+          tz
+        ].join('|');
+
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= ch + i * 13;
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return `BQ_HASH_${(h1 >>> 0).toString(16).toUpperCase().padStart(8, '0')}_${(h2 >>> 0).toString(16).toString().toUpperCase().padStart(8, '0')}`;
+      }
+    };
+
+    // =========================================================================
+    // 3. 50 DISTINCT HIGH-CONTRAST SVG AVATARS (#01 - #50)
+    // =========================================================================
+    const AVATAR_LIBRARY = (() => {
+      const specs = [
+        { name: 'Vizör Alfa', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0b111e"/><path d="M12 20 L32 10 L52 20 L48 46 L32 55 L16 46 Z" fill="#121c30" stroke="#00f0d8" stroke-width="2.5"/><rect x="17" y="25" width="30" height="8" fill="#00f0d8"/><rect x="22" y="27" width="20" height="4" fill="#090a0f"/><path d="M24 42 L40 42" stroke="#ff5c38" stroke-width="2.5"/></svg>` },
+        { name: 'Kübizm Maske', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#140d16"/><polygon points="10,14 36,10 54,26 46,52 16,48" fill="#1e1424" stroke="#ff5c38" stroke-width="2.5"/><polygon points="16,22 33,19 30,35 15,34" fill="#00f0d8" opacity="0.9"/><polygon points="35,21 48,27 44,39 34,36" fill="#ffb020"/><line x1="20" y1="43" x2="40" y2="41" stroke="#ffffff" stroke-width="2.5"/></svg>` },
+        { name: 'Prizma Kristal', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#09131c"/><polygon points="32,7 53,32 32,57 11,32" fill="#102233" stroke="#00f0d8" stroke-width="2.5"/><polygon points="32,7 53,32 32,32" fill="#00f0d8" opacity="0.28"/><polygon points="32,32 53,32 32,57" fill="#ff5c38" opacity="0.35"/><line x1="11" y1="32" x2="53" y2="32" stroke="#ffb020" stroke-width="1.8"/><circle cx="32" cy="32" r="5" fill="#ffffff"/></svg>` },
+        { name: 'Yörünge Halkası', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0c0e1a"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-28 32 32)" fill="none" stroke="#ff5c38" stroke-width="2.4"/><circle cx="32" cy="32" r="13" fill="#141a2e" stroke="#00f0d8" stroke-width="2.5"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-28 32 32)" fill="none" stroke="#ff5c38" stroke-width="2.4" stroke-dasharray="34 22"/><circle cx="32" cy="32" r="4.5" fill="#ffb020"/></svg>` },
+        { name: 'Taktik Kask', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#111318"/><path d="M13 34 C13 17 21 11 32 11 C43 11 51 17 51 34 L51 47 L38 53 L26 53 L13 47 Z" fill="#191e2b" stroke="#ffb020" stroke-width="2.5"/><path d="M16 28 L48 28 L45 37 L19 37 Z" fill="#00f0d8"/><rect x="28" y="41" width="8" height="7" fill="#ff5c38"/></svg>` },
+        { name: 'Güneş Totemi', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#16110b"/><circle cx="32" cy="32" r="13" fill="#ffb020"/><g stroke="#ffb020" stroke-width="2.6" stroke-linecap="square"><line x1="32" y1="6" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="58"/><line x1="6" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="19.3" y2="19.3"/><line x1="44.7" y1="44.7" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="44.7" y2="19.3"/><line x1="19.3" y1="44.7" x2="13.6" y2="50.4"/></g><circle cx="32" cy="32" r="6" fill="#090a0f" stroke="#ff5c38" stroke-width="2"/></svg>` },
+        { name: 'Optik Diyafram', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#091416"/><circle cx="32" cy="32" r="21" fill="#0f2329" stroke="#00f0d8" stroke-width="2.5"/><polygon points="32,14 48,26 42,46 22,46 16,26" fill="none" stroke="#ffb020" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#ff5c38"/><circle cx="30" cy="30" r="2.2" fill="#ffffff"/></svg>` },
+        { name: 'Dalga Spektrumu', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0c101b"/><rect x="10" y="26" width="5" height="12" fill="#00f0d8"/><rect x="18" y="18" width="5" height="28" fill="#00f0d8"/><rect x="26" y="12" width="5" height="40" fill="#ffb020"/><rect x="34" y="20" width="5" height="24" fill="#ff5c38"/><rect x="42" y="15" width="5" height="34" fill="#00f0d8"/><rect x="50" y="24" width="5" height="16" fill="#ff5c38"/></svg>` },
+        { name: 'Monolit Kule', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#121119"/><polygon points="22,54 25,10 39,10 42,54" fill="#1b1929" stroke="#00f0d8" stroke-width="2.4"/><line x1="24" y1="22" x2="40" y2="22" stroke="#ff5c38" stroke-width="2.2"/><line x1="23" y1="36" x2="41" y2="36" stroke="#ffb020" stroke-width="2.2"/><rect x="29" y="26" width="6" height="6" fill="#00f0d8"/></svg>` },
+        { name: 'Keskin Kalkan', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#150d12"/><path d="M14 12 L50 12 L47 36 L32 54 L17 36 Z" fill="#21141d" stroke="#ff5c38" stroke-width="2.5"/><path d="M32 15 L32 50" stroke="#ffb020" stroke-width="2"/><polygon points="32,20 41,30 32,40 23,30" fill="#00f0d8"/></svg>` },
+        { name: 'Çift Yıldız', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0a0f1c"/><polygon points="24,12 28,23 39,27 28,31 24,42 20,31 9,27 20,23" fill="#00f0d8"/><polygon points="44,30 47,38 55,41 47,44 44,52 41,44 33,41 41,38" fill="#ff5c38"/><circle cx="44" cy="16" r="2.5" fill="#ffb020"/></svg>` },
+        { name: 'Devre Matrisi', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#091514"/><rect x="22" y="22" width="20" height="20" fill="#102927" stroke="#00f0d8" stroke-width="2.4"/><path d="M32 8 V22 M32 42 V56 M8 32 H22 M42 32 H56" stroke="#00f0d8" stroke-width="2.2"/><circle cx="32" cy="8" r="3" fill="#ffb020"/><circle cx="56" cy="32" r="3" fill="#ff5c38"/><circle cx="32" cy="56" r="3" fill="#00f0d8"/><circle cx="8" cy="32" r="3" fill="#ffb020"/></svg>` },
+        { name: 'Korsan İşareti', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#140e0c"/><line x1="14" y1="14" x2="50" y2="50" stroke="#ffb020" stroke-width="3.2" stroke-linecap="square"/><line x1="50" y1="14" x2="14" y2="50" stroke="#ffb020" stroke-width="3.2" stroke-linecap="square"/><circle cx="32" cy="32" r="11" fill="#090a0f" stroke="#ff5c38" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="#00f0d8"/></svg>` },
+        { name: 'Üçgen Piramit', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0d0e1a"/><polygon points="32,10 55,51 9,51" fill="#16192e" stroke="#ffb020" stroke-width="2.5"/><polygon points="32,22 44,44 20,44" fill="none" stroke="#00f0d8" stroke-width="2"/><circle cx="32" cy="36" r="4" fill="#ff5c38"/></svg>` },
+        { name: 'Lazer X-Kesit', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0b121c"/><rect x="12" y="12" width="40" height="40" fill="none" stroke="#232b40" stroke-width="2"/><path d="M12 12 L52 52" stroke="#00f0d8" stroke-width="3"/><path d="M52 12 L12 52" stroke="#ff5c38" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#ffb020"/></svg>` },
+        { name: 'Çark Dişlisi', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#12141c"/><circle cx="32" cy="32" r="16" fill="#1a1e2b" stroke="#00f0d8" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="32" cy="32" r="10" fill="#090a0f" stroke="#ff5c38" stroke-width="2.2"/><circle cx="32" cy="32" r="3.5" fill="#ffb020"/></svg>` },
+        { name: 'Hilal & Nokta', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0a0c17"/><path d="M41 13 A21 21 0 1 0 49 47 A17 17 0 1 1 41 13 Z" fill="#ffb020"/><circle cx="44" cy="22" r="4" fill="#00f0d8"/><circle cx="20" cy="48" r="2.5" fill="#ff5c38"/></svg>` },
+        { name: 'Kafes Küp', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0b1318"/><rect x="14" y="14" width="24" height="24" fill="none" stroke="#00f0d8" stroke-width="2.4"/><rect x="26" y="26" width="24" height="24" fill="none" stroke="#ff5c38" stroke-width="2.4"/><line x1="14" y1="14" x2="26" y2="26" stroke="#ffb020" stroke-width="1.8"/><line x1="38" y1="38" x2="50" y2="50" stroke="#ffb020" stroke-width="1.8"/></svg>` },
+        { name: 'Alev Ok', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#170d0c"/><polygon points="32,8 48,28 38,28 44,54 32,42 20,54 26,28 16,28" fill="#ff5c38"/><polygon points="32,16 39,28 32,36 25,28" fill="#ffb020"/></svg>` },
+        { name: 'Barkod Sinyal', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#091019"/><rect x="11" y="14" width="3" height="36" fill="#00f0d8"/><rect x="17" y="14" width="6" height="36" fill="#ffffff"/><rect x="27" y="14" width="2" height="36" fill="#ff5c38"/><rect x="33" y="14" width="5" height="36" fill="#00f0d8"/><rect x="42" y="14" width="3" height="36" fill="#ffb020"/><rect x="49" y="14" width="4" height="36" fill="#ff5c38"/></svg>` },
+        { name: 'Oktagon Merkez', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0e121b"/><polygon points="22,9 42,9 55,22 55,42 42,55 22,55 9,42 9,22" fill="#161d2b" stroke="#00f0d8" stroke-width="2.4"/><polygon points="32,18 46,32 32,46 18,32" fill="none" stroke="#ff5c38" stroke-width="2.2"/><circle cx="32" cy="32" r="4" fill="#ffb020"/></svg>` },
+        { name: 'Kesişen Yay', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0b0f1a"/><path d="M12 46 A26 26 0 0 1 52 18" fill="none" stroke="#00f0d8" stroke-width="3"/><path d="M52 46 A26 26 0 0 0 12 18" fill="none" stroke="#ff5c38" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#ffb020"/></svg>` },
+        { name: 'Piksel Kalp-Bot', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#140d15"/><rect x="14" y="18" width="8" height="8" fill="#ff5c38"/><rect x="22" y="18" width="8" height="8" fill="#ff5c38"/><rect x="34" y="18" width="8" height="8" fill="#00f0d8"/><rect x="42" y="18" width="8" height="8" fill="#00f0d8"/><rect x="14" y="26" width="36" height="8" fill="#1d1828" stroke="#ffb020" stroke-width="2"/><rect x="22" y="38" width="20" height="8" fill="#00f0d8"/></svg>` },
+        { name: 'Kum Saati', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#13110d"/><polygon points="14,12 50,12 32,32" fill="#211d15" stroke="#ffb020" stroke-width="2.4"/><polygon points="14,52 50,52 32,32" fill="#00f0d8" opacity="0.25" stroke="#00f0d8" stroke-width="2.4"/><circle cx="32" cy="32" r="3" fill="#ff5c38"/></svg>` },
+        { name: 'Kafes Izgara', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#091316"/><rect x="12" y="12" width="40" height="40" fill="#0d1e24" stroke="#00f0d8" stroke-width="2.2"/><line x1="25" y1="12" x2="25" y2="52" stroke="#00f0d8" stroke-width="1.6"/><line x1="39" y1="12" x2="39" y2="52" stroke="#00f0d8" stroke-width="1.6"/><line x1="12" y1="25" x2="52" y2="25" stroke="#ff5c38" stroke-width="1.6"/><line x1="12" y1="39" x2="52" y2="39" stroke="#ffb020" stroke-width="1.6"/></svg>` },
+        { name: 'Kanatlı İkon', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#10121c"/><polygon points="32,20 42,32 32,46 22,32" fill="#ffb020"/><polygon points="22,32 8,20 14,38" fill="#00f0d8"/><polygon points="42,32 56,20 50,38" fill="#ff5c38"/></svg>` },
+        { name: 'Radar Tarama', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#081415"/><circle cx="32" cy="32" r="21" fill="none" stroke="#00f0d8" stroke-width="2"/><circle cx="32" cy="32" r="11" fill="none" stroke="#00f0d8" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M32 32 L48 16 A22 22 0 0 1 54 32 Z" fill="#00f0d8" opacity="0.35"/><circle cx="43" cy="22" r="3" fill="#ff5c38"/></svg>` },
+        { name: 'Çapraz Çubuk', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#15100d"/><rect x="27" y="10" width="10" height="44" fill="#1e1713" stroke="#ffb020" stroke-width="2.2"/><rect x="10" y="27" width="44" height="10" fill="#1e1713" stroke="#ff5c38" stroke-width="2.2"/><circle cx="32" cy="32" r="5" fill="#00f0d8"/></svg>` },
+        { name: 'Çift Elmas', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0b0e19"/><polygon points="32,8 48,24 32,40 16,24" fill="none" stroke="#00f0d8" stroke-width="2.4"/><polygon points="32,24 48,40 32,56 16,40" fill="none" stroke="#ff5c38" stroke-width="2.4"/><circle cx="32" cy="32" r="4" fill="#ffb020"/></svg>` },
+        { name: 'Biner Blok', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0b111c"/><rect x="12" y="14" width="18" height="16" fill="#00f0d8"/><rect x="34" y="14" width="18" height="16" fill="#141c2e" stroke="#ffb020" stroke-width="2"/><rect x="12" y="34" width="18" height="16" fill="#141c2e" stroke="#ff5c38" stroke-width="2"/><rect x="34" y="34" width="18" height="16" fill="#ff5c38"/></svg>` },
+        { name: 'Ok Kalkanı', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#120e18"/><polygon points="32,10 52,26 42,26 42,52 22,52 22,26 12,26" fill="#1b1526" stroke="#00f0d8" stroke-width="2.4"/><polygon points="32,22 39,32 32,42 25,32" fill="#ffb020"/></svg>` },
+        { name: 'Sismik Çizgi', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#091219"/><circle cx="32" cy="32" r="21" fill="none" stroke="#232b40" stroke-width="2"/><polyline points="8,34 19,34 25,16 32,48 39,22 45,34 56,34" fill="none" stroke="#00f0d8" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/></svg>` },
+        { name: 'Üçlü Halka', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0d0d18"/><circle cx="32" cy="22" r="12" fill="none" stroke="#00f0d8" stroke-width="2.4"/><circle cx="22" cy="39" r="12" fill="none" stroke="#ffb020" stroke-width="2.4"/><circle cx="42" cy="39" r="12" fill="none" stroke="#ff5c38" stroke-width="2.4"/></svg>` },
+        { name: 'Kule Kapısı', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#14100d"/><rect x="15" y="14" width="34" height="38" fill="#1e1813" stroke="#ffb020" stroke-width="2.4"/><path d="M23 52 V32 A9 9 0 0 1 41 32 V52" fill="#090a0f" stroke="#ff5c38" stroke-width="2.2"/><circle cx="32" cy="23" r="3" fill="#00f0d8"/></svg>` },
+        { name: 'Çapraz Kutu', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0a1218"/><rect x="13" y="13" width="38" height="38" fill="#111e26" stroke="#ff5c38" stroke-width="2.4"/><polygon points="32,17 47,32 32,47 17,32" fill="#00f0d8" opacity="0.22" stroke="#00f0d8" stroke-width="2"/><rect x="28" y="28" width="8" height="8" fill="#ffb020"/></svg>` },
+        { name: 'Siber Kedi-Kulak', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#120d1a"/><polygon points="13,34 15,11 29,24" fill="#1d152b" stroke="#00f0d8" stroke-width="2.4"/><polygon points="51,34 49,11 35,24" fill="#1d152b" stroke="#00f0d8" stroke-width="2.4"/><rect x="15" y="24" width="34" height="26" fill="#181224" stroke="#ff5c38" stroke-width="2.4"/><rect x="20" y="32" width="9" height="5" fill="#ffb020"/><rect x="35" y="32" width="9" height="5" fill="#ffb020"/></svg>` },
+        { name: 'Altın Köşe', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#13110c"/><path d="M12 24 V12 H24 M40 12 H52 V24 M52 40 V52 H40 M24 52 H12 V40" fill="none" stroke="#ffb020" stroke-width="3"/><polygon points="32,18 46,32 32,46 18,32" fill="#1c1912" stroke="#00f0d8" stroke-width="2.2"/><circle cx="32" cy="32" r="4" fill="#ff5c38"/></svg>` },
+        { name: 'Kutuplu Vektör', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#09101a"/><circle cx="32" cy="32" r="18" fill="none" stroke="#00f0d8" stroke-width="2.2"/><line x1="32" y1="6" x2="32" y2="58" stroke="#ff5c38" stroke-width="2"/><polygon points="32,12 38,32 32,52 26,32" fill="#ffb020" opacity="0.85"/></svg>` },
+        { name: 'Çift Çerçeve', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0a1314"/><rect x="10" y="10" width="44" height="44" fill="none" stroke="#00f0d8" stroke-width="2.5"/><rect x="19" y="19" width="26" height="26" fill="none" stroke="#ff5c38" stroke-width="2.5"/><rect x="27" y="27" width="10" height="10" fill="#ffb020"/></svg>` },
+        { name: 'Şimşek Kalkan', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#15100b"/><polygon points="32,9 51,18 46,43 32,55 18,43 13,18" fill="#1f1810" stroke="#ffb020" stroke-width="2.4"/><polyline points="35,17 23,33 33,33 29,47 42,30 32,30" fill="#00f0d8"/></svg>` },
+        { name: 'Siber Vizör-X', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#09121a"/><polygon points="10,22 32,14 54,22 48,44 16,44" fill="#101e2b" stroke="#00f0d8" stroke-width="2.4"/><polygon points="16,25 48,25 44,35 20,35" fill="#ff5c38"/><line x1="22" y1="50" x2="42" y2="50" stroke="#ffb020" stroke-width="2.5"/></svg>` },
+        { name: 'Spiral Çekirdek', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0c0e1b"/><circle cx="32" cy="32" r="21" fill="none" stroke="#ff5c38" stroke-width="2"/><circle cx="32" cy="32" r="14" fill="none" stroke="#00f0d8" stroke-width="2.4"/><circle cx="32" cy="32" r="7" fill="none" stroke="#ffb020" stroke-width="2.4"/><circle cx="32" cy="32" r="2.5" fill="#ffffff"/></svg>` },
+        { name: 'Kare Matris-9', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#091216"/><rect x="13" y="13" width="10" height="10" fill="#00f0d8"/><rect x="27" y="13" width="10" height="10" fill="#172430"/><rect x="41" y="13" width="10" height="10" fill="#ff5c38"/><rect x="13" y="27" width="10" height="10" fill="#172430"/><rect x="27" y="27" width="10" height="10" fill="#ffb020"/><rect x="41" y="27" width="10" height="10" fill="#172430"/><rect x="13" y="41" width="10" height="10" fill="#ff5c38"/><rect x="27" y="41" width="10" height="10" fill="#172430"/><rect x="41" y="41" width="10" height="10" fill="#00f0d8"/></svg>` },
+        { name: 'Taçlı Zirve', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#14100c"/><polygon points="11,44 15,18 26,30 32,13 38,30 49,18 53,44" fill="#ffb020"/><rect x="11" y="46" width="42" height="6" fill="#ff5c38"/><circle cx="32" cy="36" r="3.5" fill="#00f0d8"/></svg>` },
+        { name: 'Kavisli Sinyal', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#091219"/><path d="M16 44 A22 22 0 0 1 48 44" fill="none" stroke="#00f0d8" stroke-width="2.6"/><path d="M22 44 A15 15 0 0 1 42 44" fill="none" stroke="#ffb020" stroke-width="2.6"/><path d="M27 44 A8 8 0 0 1 37 44" fill="none" stroke="#ff5c38" stroke-width="2.6"/><circle cx="32" cy="48" r="3.5" fill="#ffffff"/></svg>` },
+        { name: 'Çapraz Oklar', group: 'Totem', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#130d14"/><path d="M14 14 L50 50 M38 50 H50 V38" fill="none" stroke="#00f0d8" stroke-width="2.8"/><path d="M50 14 L14 50 M26 50 H14 V38" fill="none" stroke="#ff5c38" stroke-width="2.8"/></svg>` },
+        { name: 'Prizma Göz', group: 'Astral', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0a0e1a"/><path d="M8 32 Q32 10 56 32 Q32 54 8 32 Z" fill="#121a2e" stroke="#00f0d8" stroke-width="2.4"/><polygon points="32,21 41,32 32,43 23,32" fill="#ff5c38"/><circle cx="32" cy="32" r="4" fill="#ffb020"/></svg>` },
+        { name: 'Çift Çubuk', group: 'Matris', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#0b111a"/><rect x="18" y="12" width="9" height="40" fill="#00f0d8"/><rect x="37" y="12" width="9" height="40" fill="#ff5c38"/><rect x="12" y="28" width="40" height="8" fill="#ffb020"/></svg>` },
+        { name: 'Kalkan Yıldız', group: 'Armalı', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#12101a"/><polygon points="32,12 37,26 52,26 40,35 45,50 32,41 19,50 24,35 12,26 27,26" fill="#1b1829" stroke="#ffb020" stroke-width="2.3"/><circle cx="32" cy="32" r="4.5" fill="#00f0d8"/></svg>` },
+        { name: 'Son Sinyal', group: 'Siber', svg: `<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" fill="#090d16"/><rect x="11" y="11" width="42" height="42" fill="#101726" stroke="#ff5c38" stroke-width="2.4"/><rect x="18" y="25" width="28" height="6" fill="#00f0d8"/><circle cx="24" cy="40" r="3.5" fill="#ffb020"/><circle cx="40" cy="40" r="3.5" fill="#ff5c38"/></svg>` }
+      ];
+
+      const groups = [
+        { key: 'cyber', label: 'Siber' },
+        { key: 'totem', label: 'Totem' },
+        { key: 'astral', label: 'Astral' },
+        { key: 'matrix', label: 'Matris' },
+        { key: 'crest', label: 'Armalı' }
+      ];
+
+      return specs.map((sp, idx) => {
+        const num = idx + 1;
+        const code = '#' + String(num).padStart(2, '0');
+        const grp = groups.find(g => g.label === sp.group) || groups[idx % groups.length];
+        return {
+          id: 'bq_av_' + String(num).padStart(2, '0'),
+          num,
+          code,
+          groupKey: grp.key,
+          groupLabel: grp.label,
+          title: sp.name,
+          svg: sp.svg
+        };
+      });
+    })();
+
+    function getAvatarById(id) {
+      return AVATAR_LIBRARY.find(a => a.id === id) || AVATAR_LIBRARY[0];
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL & COMBINATORIAL GENERATORS
+    // =========================================================================
+    const DilemmaEngine = {
+      scenes: [
+        'Gece yarısı tek başına çalışan bir sistem hattında',
+        'Yeni açılan modülün ilk 1.000 kullanıcısı akarken',
+        'Sınırlı süre ve daralan kaynak penceresinde',
+        'İki farklı büyüme yönünün kesiştiği noktada',
+        'Beklenmedik bir veri sapması tespit ettiğin anda',
+        'Uzun vadeli vizyon ile anlık bir sıçrama arasında',
+        'Yeni bir kural setini sahada denerken',
+        'Takım veya kullanıcı temposunun kırıldığı anda',
+        'Yüksek trafik altında kritik bir sürüm çıkarken',
+        'Rakip ürün benzer bir adımı duyurduğunda',
+        'Birbirine zıt iki işaret aynı anda göründüğünde',
+        'Kesintisiz odak bloğunun başladığı ilk dakikada'
+      ],
+      targets: [
+        'Etkileşim Süresi',
+        'Büyüme İvmesi',
+        'İsabet Oranı',
+        'Dayanıklılık Skoru',
+        'Dönüşüm Gücü'
+      ],
+      modules: [
+        'Dinamik Akış Motoru',
+        'Otomatik Telemetri',
+        'Refleks Çekirdeği',
+        'Modüler Kural Ağı',
+        'Çarpan Sayacı'
+      ],
+      templates: [
+        (scene, pct, mult, target) => ({
+          tag: 'RİSK / KALDIRAÇ',
+          prompt: `${scene}, %${pct} başarı ihtimaliyle ${target} üzerinde ${mult}x sıçrama sunan deneysel hamleyi mi seçersin, yoksa %100 güvenli ama yavaş hattı mı?`,
+          optA: `%${pct} ihtimalle ${mult}x sıçrama hedefleyen keskin deneysel hamle.`,
+          optB: `Riski sıfırlayan, kademeli ve öngörülebilir istikrar hattı.`,
+          pctA: randInt(34, 70),
+          deltaA: { intuition: 6, speed: 5, strategy: 3, consistency: -1 },
+          deltaB: { analytic: 6, consistency: 6, strategy: 4, speed: -1 },
+          noteA: `%${pct} belirsizlik altında ${mult}x kaldıracı kovalayan atak refleksi.`,
+          noteB: `Öngörülebilirlik ve kalıcılığı ön planda tutan dengeli yaklaşım.`
+        }),
+        (scene, hrs, mult, modName) => ({
+          tag: 'HIZ / MİMARİ',
+          prompt: `${scene}, "${modName}" bileşenini ${hrs} saat içinde canlıya alıp ${mult}x hızlı geri bildirim toplamak mı, yoksa tüm mimariyi baştan eksiksiz kurmak mı?`,
+          optA: `${hrs} saatte canlıya alır, gerçek tepkiye göre hızla güncellerim.`,
+          optB: `Önce tüm yapıyı eksiksiz kurar, sonra yayına alırım.`,
+          pctA: randInt(38, 72),
+          deltaA: { speed: 7, intuition: 4, strategy: 3, consistency: -1 },
+          deltaB: { analytic: 6, consistency: 6, strategy: 5, speed: -2 },
+          noteA: `Hızlı saha döngüsü: Gerçek kullanıcı tepkisini varsayımdan üstün tutuyorsun.`,
+          noteB: `Mimari bütünlük: Sonradan kırılacak noktaları baştan eleyerek ilerliyorsun.`
+        }),
+        (scene, _, mult, target) => ({
+          tag: 'SEZGİ / KANIT',
+          prompt: `${scene}, "${target}" henüz durağan görünürken zihninde ${mult} kat potansiyel taşıyan yeni bir bağ yakaladın; ne yaparsın?`,
+          optA: `Sezgiyle yakaladığım bağlantıyı test eder, erken hamle yaparım.`,
+          optB: `Verinin net doğrulamasını bekler, kanıtsız adım atmam.`,
+          pctA: randInt(35, 68),
+          deltaA: { intuition: 7, speed: 4, strategy: 4, analytic: -1 },
+          deltaB: { analytic: 7, consistency: 5, strategy: 4, intuition: -2 },
+          noteA: `Zayıf sinyal sezgisini okuyup yeni kalıpları erken yakalıyorsun.`,
+          noteB: `Ölçülebilir kanıt süzgeciyle sapmaları kontrol altında tutuyorsun.`
+        }),
+        (scene, hrs, mult, modName) => ({
+          tag: 'ODAK / KAPSAM',
+          prompt: `${scene}, ${mult} farklı fikir varken "${modName}" çekirdeğine ${hrs} saat tek odakla yüklenmek mi, yoksa hepsinden paralel parçalar çıkarmak mı?`,
+          optA: `Tek çekirdeğe kilitlenir, diğer fikirleri sıraya alırım.`,
+          optB: `Paralel parçalar üretir, sahada en çok tutanı büyütürüm.`,
+          pctA: randInt(35, 70),
+          deltaA: { consistency: 7, strategy: 5, analytic: 4, speed: 2 },
+          deltaB: { intuition: 5, speed: 6, strategy: 4, consistency: -2 },
+          noteA: `Tek nokta odak gücüyle enerjiyi tek eksende yoğunlaştırıyorsun.`,
+          noteB: `Paralel deneme yaklaşımıyla seçenekleri sahada karşılaştırıyorsun.`
+        })
+      ],
+      generate() {
+        const scene = pickRandom(this.scenes);
+        const fn = pickRandom(this.templates);
+        const pct = pickRandom([15, 25, 35, 45, 55, 65, 75]);
+        const mult = pickRandom([2, 3, 4, 5, 6, 8]);
+        const hrs = pickRandom([4, 8, 12, 24, 36, 48]);
+        const target = pickRandom(this.targets);
+        const modName = pickRandom(this.modules);
+        const built = fn(scene, hrs, mult, target);
+        const finalPrompt = built.prompt.replace(/modName/g, modName);
+        return {
+          id: 'dil_' + Date.now() + '_' + randInt(100, 999),
+          tag: built.tag,
+          prompt: finalPrompt,
+          a: { text: built.optA, pct: built.pctA, delta: built.deltaA, feedback: built.noteA },
+          b: { text: built.optB, pct: 100 - built.pctA, delta: built.deltaB, feedback: built.noteB }
+        };
+      }
+    };
+
+    const IqEngine = {
+      makeSequence() {
+        const kind = randInt(0, 4);
+        const seq = [];
+        let answer = 0;
+        let explain = '';
+
+        if (kind === 0) {
+          let cur = randInt(4, 20);
+          let step = randInt(2, 8);
+          const inc = randInt(1, 4);
+          for (let i = 0; i < 5; i++) {
+            seq.push(cur);
+            cur += step;
+            step += inc;
+          }
+          answer = cur;
+          explain = `Artış miktarı her adımda +${inc} büyüyor; sıradaki sayı ${answer}.`;
+        } else if (kind === 1) {
+          let cur = randInt(2, 5);
+          const mul = randInt(2, 3);
+          const add = randInt(1, 5);
+          for (let i = 0; i < 5; i++) {
+            seq.push(cur);
+            cur = cur * mul + add;
+          }
+          answer = cur;
+          explain = `Kural: (önceki × ${mul}) + ${add} -> ${answer}.`;
+        } else if (kind === 2) {
+          seq.push(randInt(2, 6), randInt(3, 8));
+          for (let i = 2; i < 6; i++) seq.push(seq[i - 1] + seq[i - 2]);
+          answer = seq.pop();
+          explain = `Son iki sayının toplamı: ${seq[3]} + ${seq[4]} = ${answer}.`;
+        } else if (kind === 3) {
+          const base = randInt(2, 6);
+          const offset = randInt(-2, 6);
+          for (let i = 0; i < 5; i++) {
+            const k = base + i;
+            seq.push(k * k + offset);
+          }
+          const nextK = base + 5;
+          answer = nextK * nextK + offset;
+          explain = `k² ${offset >= 0 ? '+ ' + offset : '- ' + Math.abs(offset)} kuralında ${nextK}² -> ${answer}.`;
+        } else {
+          let cur = randInt(95, 145);
+          let dec = randInt(4, 10);
+          const decInc = randInt(2, 4);
+          for (let i = 0; i < 5; i++) {
+            seq.push(cur);
+            cur -= dec;
+            dec += decInc;
+          }
+          answer = Math.max(1, cur);
+          explain = `Azalma miktarı her adımda +${decInc} artıyor; sonraki terim ${answer}.`;
+        }
+
+        const distractors = new Set();
+        while (distractors.size < 3) {
+          const cand = answer + pickRandom([-12, -8, -5, -3, 3, 5, 8, 12, 15]);
+          if (cand > 0 && cand !== answer) distractors.add(cand);
+        }
+        const options = shuffleList([String(answer), ...[...distractors].map(String)]);
+        return {
+          category: 'Sayı Dizisi',
+          points: 20,
+          prompt: `[ ${seq.join(' , ')} , ? ] — Dizideki bir sonraki sayı nedir?`,
+          options,
+          answerIndex: options.indexOf(String(answer)),
+          explain
+        };
+      },
+
+      makeMatrix() {
+        const grid = [];
+        let answer = 0;
+        let explain = '';
+        const mode = randInt(0, 2);
+
+        if (mode === 0) {
+          const mult = randInt(1, 3);
+          for (let r = 0; r < 3; r++) {
+            const a = randInt(2, 12);
+            const b = randInt(3, 14);
+            const c = (a + b) * mult;
+            grid.push([a, b, r === 2 ? '?' : c]);
+            if (r === 2) {
+              answer = c;
+              explain = mult === 1 ? `1. ve 2. sayının toplamı: ${a} + ${b} = ${answer}.` : `(1. + 2.) × ${mult} kuralıyla ${answer}.`;
+            }
+          }
+        } else if (mode === 1) {
+          const start = randInt(3, 15);
+          const dCol = randInt(2, 6);
+          const dRow = randInt(3, 8);
+          for (let r = 0; r < 3; r++) {
+            const row = [];
+            for (let c = 0; c < 3; c++) {
+              const v = start + r * dRow + c * dCol;
+              if (r === 2 && c === 2) {
+                row.push('?');
+                answer = v;
+              } else {
+                row.push(v);
+              }
+            }
+            grid.push(row);
+          }
+          explain = `Sütunda +${dCol}, satırda +${dRow} artışla sağ alt hücre = ${answer}.`;
+        } else {
+          const k = randInt(2, 4);
+          for (let r = 0; r < 3; r++) {
+            const a = randInt(2, 9);
+            const b = a * k + randInt(1, 5);
+            const c = a + b;
+            grid.push([a, b, r === 2 ? '?' : c]);
+            if (r === 2) {
+              answer = c;
+              explain = `Her satırda 3. sayı ilk iki sayının toplamıdır: ${a} + ${b} = ${answer}.`;
+            }
+          }
+        }
+
+        const distractors = new Set();
+        while (distractors.size < 3) {
+          const cand = answer + pickRandom([-9, -6, -4, -2, 2, 4, 6, 9, 12]);
+          if (cand > 0 && cand !== answer) distractors.add(cand);
+        }
+        const options = shuffleList([String(answer), ...[...distractors].map(String)]);
+        return {
+          category: '3×3 Matris',
+          points: 24,
+          prompt: '3×3 matristeki "?" yerine gelecek sayıyı seç:',
+          matrix: grid,
+          options,
+          answerIndex: options.indexOf(String(answer)),
+          explain
+        };
+      },
+
+      makeLogic() {
+        const picked = shuffleList(['Aras', 'Beren', 'Cem', 'Deniz', 'Ege', 'Ferah', 'Kaan', 'Lina']).slice(0, 3);
+        const [a, b, c] = picked;
+        const flip = randInt(0, 1);
+        const correct = flip === 0
+          ? `${a}, ${c}’ten daha yüksek işlem kapasitesine sahiptir.`
+          : `${c}, ${a}’ten daha düşük işlem kapasitesine sahiptir.`;
+        const options = shuffleList([
+          correct,
+          `${c}, ${a}’ten daha yüksek kapasiteye sahiptir.`,
+          `${b} her koşulda en düşük kapasitededir.`,
+          `${a} ve ${c} kesin olarak eşit kapasitededir.`
+        ]);
+        return {
+          category: 'Mantıksal Çıkarım',
+          points: 18,
+          prompt: `${a} > ${b} ve ${b} > ${c} kapasite sıralamasına göre kesin doğru çıkarım hangisidir?`,
+          options,
+          answerIndex: options.indexOf(correct),
+          explain: `Geçişlilik kuralı (${a} > ${b} > ${c}) gereği ${a} > ${c} kesin doğrudur.`
+        };
+      },
+
+      makeRate() {
+        const total = randInt(15, 45);
+        const mult = randInt(2, 3);
+        const back = randInt(1, 2);
+        const label = mult === 2 ? (back === 1 ? '%50' : '%25') : (back === 1 ? '%33' : '%11');
+        const ans = `${total - back}. dakika`;
+        const options = shuffleList([
+          ans,
+          `${Math.max(1, Math.round(total / mult))}. dakika`,
+          `${Math.max(1, total - back - 2)}. dakika`,
+          `${total + back}. dakika`
+        ]);
+        return {
+          category: 'Oran & Hız',
+          points: 20,
+          prompt: `Her dakika ${mult} katına çıkan akış ${total}. dakikada %100 doluyor. ${label} seviyesine kaçıncı dakikada ulaşmıştı?`,
+          options,
+          answerIndex: options.indexOf(ans),
+          explain: `Her dakika ${mult}x büyüdüğü için ${back} dakika önce ${total - back}. dakikadaydı.`
+        };
+      },
+
+      makeRule() {
+        const x = randInt(4, 15);
+        const y = randInt(2, 9);
+        const k = randInt(2, 4);
+        const sym = pickRandom(['◆', '▲', '■']);
+        const total = (x + y) * k;
+        const ans = String(total);
+        const distractors = new Set();
+        while (distractors.size < 3) {
+          const cand = total + pickRandom([-10, -7, -4, 4, 7, 10, 14]);
+          if (cand > 0 && String(cand) !== ans) distractors.add(String(cand));
+        }
+        const options = shuffleList([ans, ...distractors]);
+        return {
+          category: 'Kural Dönüşümü',
+          points: 22,
+          prompt: `Kural: [ A ${sym} B ] = (A + B) × ${k}. Buna göre [ ${x} ${sym} ${y} ] değeri nedir?`,
+          options,
+          answerIndex: options.indexOf(ans),
+          explain: `(${x} + ${y}) × ${k} = ${x + y} × ${k} = ${total}.`
+        };
+      },
+
+      generateBatch() {
+        return shuffleList([
+          this.makeSequence(),
+          this.makeMatrix(),
+          this.makeLogic(),
+          this.makeRate(),
+          this.makeRule(),
+          this.makeSequence(),
+          this.makeMatrix()
+        ]);
+      }
+    };
+
+    const ArchetypeEngine = {
+      items: [
+        {
+          dimension: 'SİSTEM KURGUSU',
+          question: 'Yeni bir modül veya fikir kurgularken ilk önceliğin nedir?',
+          choices: [
+            { label: 'Parçaları ve kuralları modüler, sağlam bir iskelete oturtmak', arch: 'ARCHITECT', delta: { analytic: 6, strategy: 5 } },
+            { label: 'Kısa sürede dikkat çeken, farklı bir prototip çıkarmak', arch: 'EXPLORER', delta: { intuition: 6, speed: 5 } },
+            { label: 'Anında tepki veren ve ritmi canlı tutan bir akış kurmak', arch: 'CATALYST', delta: { speed: 6, intuition: 4 } },
+            { label: 'Karmaşayı azaltıp sürdürülebilir bir denge kurmak', arch: 'BALANCER', delta: { consistency: 6, analytic: 4 } }
+          ]
+        },
+        {
+          dimension: 'KRİZ REFLEKSİ',
+          question: 'Beklenmedik bir sapma veya ters köşe yaşandığında ilk tepkin ne olur?',
+          choices: [
+            { label: 'Kök nedeni bulur, mantık adımını baştan kontrol ederim', arch: 'ARCHITECT', delta: { analytic: 6, consistency: 4 } },
+            { label: 'Yeni bir açı yakalar, durumu farklı bir yöne çeviririm', arch: 'EXPLORER', delta: { intuition: 6, speed: 5 } },
+            { label: 'Hızı kesmeden hızlı bir hamleyle akışı sürdürürüm', arch: 'CATALYST', delta: { speed: 5, intuition: 5 } },
+            { label: 'Soğukkanlı kalıp riski en düşük seviyeye çekerim', arch: 'BALANCER', delta: { consistency: 7, strategy: 4 } }
+          ]
+        },
+        {
+          dimension: 'ODAK RİTMİ',
+          question: 'Zamanın nasıl geçtiğini fark etmediğin çalışma anı hangisi?',
+          choices: [
+            { label: 'Kuralları ve modülleri birbiriyle uyumlu hale getirirken', arch: 'ARCHITECT', delta: { analytic: 7, consistency: 4 } },
+            { label: 'Farklı kavramları birleştirip yeni fikirler üretirken', arch: 'EXPLORER', delta: { intuition: 6, strategy: 4 } },
+            { label: 'Etkileşim hızını ve geri bildirim hissini inceltirken', arch: 'CATALYST', delta: { speed: 5, intuition: 5 } },
+            { label: 'Dağınık bir yapıyı sade ve düzenli hale getirirken', arch: 'BALANCER', delta: { consistency: 6, analytic: 5 } }
+          ]
+        },
+        {
+          dimension: 'BÜYÜME YOLU',
+          question: 'İlk sürüm yayına çıktıktan sonra nasıl ilerlemek istersin?',
+          choices: [
+            { label: 'Çekirdeği koruyarak yeni modüller eklemek', arch: 'ARCHITECT', delta: { strategy: 6, consistency: 5 } },
+            { label: 'Cesur deneyler ve yeni mekaniklerle sınır zorlamak', arch: 'EXPLORER', delta: { intuition: 6, speed: 5 } },
+            { label: 'Tekrar ve merak hissi yaratan kısa döngüler kurmak', arch: 'CATALYST', delta: { speed: 6, strategy: 4 } },
+            { label: 'Yormayan, sabit ve uzun ömürlü bir tempo tutturmak', arch: 'BALANCER', delta: { consistency: 7, strategy: 3 } }
+          ]
+        },
+        {
+          dimension: 'KARAR FİLTRESİ',
+          question: 'Seni en çok soğutan veya durduran şey hangisidir?',
+          choices: [
+            { label: 'Tutarsız, kopuk ve belirsiz kurgular', arch: 'ARCHITECT', delta: { analytic: 6, consistency: 4 } },
+            { label: 'Tekdüze ve sıradan tekrarlar', arch: 'EXPLORER', delta: { intuition: 6, speed: 4 } },
+            { label: 'Hantal, tepkisiz ve sıkıcı ekranlar', arch: 'CATALYST', delta: { intuition: 5, speed: 4 } },
+            { label: 'Dengesiz ve tüketici süreçler', arch: 'BALANCER', delta: { consistency: 6, analytic: 4 } }
+          ]
+        }
+      ],
+      profiles: {
+        ARCHITECT: {
+          title: 'SİSTEM MİMARI',
+          tag: 'MODÜLER & ANALİTİK',
+          summary: 'Kuralları ve parçaları birbirine bağlama konusunda güçlüsün. Net modüllerden oluşan yapılar kurarak kalıcı bir sistem oluşturursun.',
+          tip: 'Çekirdeği hızlıca ayağa kaldır, sonra her adımda tek bir modül ekle.'
+        },
+        EXPLORER: {
+          title: 'STRATEJİK KAŞİF',
+          tag: 'SENTEZCİ & ÖNCÜ',
+          summary: 'Farklı fikirler arasında köprü kuran ve yeni kombinasyonlar deneyen bir zihnin var. Özgün mekanikler üretmek sana güç verir.',
+          tip: 'Yeni fikirleri kaydet ama aktif akışı tamamlamadan yön değiştirme.'
+        },
+        CATALYST: {
+          title: 'SEZGİSEL KATALİZÖR',
+          tag: 'RİTİM & ETKİLEŞİM',
+          summary: 'Ekranda anında tepki veren ve merak uyandıran kısa döngüler kurma sezgisine sahipsin.',
+          tip: 'Her hamlede anında görsel ve sayısal geri bildirim sun.'
+        },
+        BALANCER: {
+          title: 'OPTİMİZASYON USTASI',
+          tag: 'DENGE & İSTİKRAR',
+          summary: 'Gürültüyü eleyip sürdürülebilir bir ritim kuran dengeli bir kurgucusun.',
+          tip: 'Kısa ama düzenli oturumlarla kalıcı ilerleme sağla.'
+        }
+      },
+      createDeck() {
+        return shuffleList(this.items).map(entry => ({
+          ...entry,
+          choices: shuffleList(entry.choices)
+        }));
+      }
+    };
+
+    const SignalEngine = {
+      nextChallenge() {
+        const type = randInt(0, 5);
+        if (type === 0) {
+          const val = randInt(5, 31);
+          const bin = val.toString(2);
+          const w1 = Math.max(1, val + pickRandom([-4, -2, 3, 6]));
+          const w2 = Math.max(1, val + pickRandom([2, 5, -3, 7]));
+          const opts = shuffleList([String(val), String(w1), String(w2)]);
+          return {
+            tag: 'BİNER KOD',
+            prompt: `[ ${bin}₂ ] ikilik sayısının onluk değeri nedir?`,
+            options: opts,
+            answerIndex: opts.indexOf(String(val)),
+            detail: `${bin}₂ = ${val}`
+          };
+        }
+        if (type === 1) {
+          const colors = [
+            { name: 'TURKUAZ', hex: '#00f0d8' },
+            { name: 'MERCAN', hex: '#ff5c38' },
+            { name: 'AMBER', hex: '#ffb020' },
+            { name: 'BEYAZ', hex: '#f8fafc' }
+          ];
+          const word = pickRandom(colors);
+          let ink = pickRandom(colors);
+          while (ink.name === word.name) ink = pickRandom(colors);
+          const askInk = Math.random() > 0.5;
+          const right = askInk ? ink.name : word.name;
+          const extra = colors.find(c => c.name !== word.name && c.name !== ink.name).name;
+          const opts = shuffleList([right, askInk ? word.name : ink.name, extra]);
+          return {
+            tag: 'STROOP REFLEKS',
+            prompt: askInk ? 'Metnin YAZI RENGİ hangisidir?' : 'Metinde YAZAN KELİME hangisidir?',
+            stroopText: word.name,
+            stroopHex: ink.hex,
+            options: opts,
+            answerIndex: opts.indexOf(right),
+            detail: `Kelime: ${word.name} / Renk: ${ink.name}`
+          };
+        }
+        if (type === 2) {
+          const div = pickRandom([3, 4, 6, 7, 9]);
+          const right = div * randInt(4, 12);
+          let n1 = randInt(15, 79);
+          while (n1 % div === 0) n1++;
+          let n2 = randInt(15, 79);
+          while (n2 % div === 0 || n2 === n1) n2++;
+          const opts = shuffleList([String(right), String(n1), String(n2)]);
+          return {
+            tag: `${div} KAT KONTROL`,
+            prompt: `Hangisi ${div} ile TAM BÖLÜNÜR?`,
+            options: opts,
+            answerIndex: opts.indexOf(String(right)),
+            detail: `${right} ÷ ${div} = ${right / div}`
+          };
+        }
+        if (type === 3) {
+          const primes = [13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
+          const comps = [15, 21, 25, 27, 33, 35, 39, 45, 49, 51];
+          const p = pickRandom(primes);
+          const c1 = pickRandom(comps);
+          let c2 = pickRandom(comps);
+          while (c2 === c1) c2 = pickRandom(comps);
+          const opts = shuffleList([String(p), String(c1), String(c2)]);
+          return {
+            tag: 'ASAL SİNYAL',
+            prompt: 'Hangisi ASAL SAYIDIR?',
+            options: opts,
+            answerIndex: opts.indexOf(String(p)),
+            detail: `${p} bir asal sayıdır.`
+          };
+        }
+        if (type === 4) {
+          const evenFirst = Math.random() > 0.5;
+          const target = evenFirst ? randInt(6, 48) * 2 : randInt(5, 45) * 2 + 1;
+          let o1 = evenFirst ? randInt(5, 45) * 2 + 1 : randInt(6, 48) * 2;
+          let o2 = evenFirst ? randInt(5, 45) * 2 + 1 : randInt(6, 48) * 2;
+          while (o2 === o1) o2 += 2;
+          const opts = shuffleList([String(target), String(o1), String(o2)]);
+          return {
+            tag: 'TERS KURAL REFLEKS',
+            prompt: evenFirst ? 'TERS KURAL: Tekleri atla, ÇİFT sayıyı seç!' : 'TERS KURAL: Çiftleri atla, TEK sayıyı seç!',
+            options: opts,
+            answerIndex: opts.indexOf(String(target)),
+            detail: `${target} ${evenFirst ? 'çift' : 'tek'} sayıdır.`
+          };
+        }
+        const base = randInt(2, 12);
+        const step = randInt(3, 9);
+        const series = [base, base + step, base + step * 2, base + step * 3];
+        const nextVal = base + step * 4;
+        const opts = shuffleList([String(nextVal), String(nextVal + step), String(Math.max(1, nextVal - step))]);
+        return {
+          tag: 'SERİ DEVAMI',
+          prompt: `Kuralı sürdür: ${series.join(' · ')} · ?`,
+          options: opts,
+          answerIndex: opts.indexOf(String(nextVal)),
+          detail: `Her adım +${step} -> ${nextVal}`
+        };
+      }
+    };
+
+    const ACHIEVEMENTS = [
+      { id: 'first_move', icon: '⚡', title: 'İlk Hamle', desc: 'İlk karar veya test kaydını oluştur', goal: 1, val: s => s.logs.length },
+      { id: 'iq_done', icon: '🧠', title: 'IQ Seti', desc: '1 prosedürel IQ setini tamamla', goal: 1, val: s => s.iqRuns.length },
+      { id: 'streak_5', icon: '🔥', title: '5x Seri', desc: '5 ardışık seriye ulaş', goal: 5, val: s => s.bestStreak },
+      { id: 'arch_done', icon: '🪞', title: 'Arketip', desc: '5 adımlı arketip analizini bitir', goal: 1, val: s => (s.archetypeResult ? 1 : 0) },
+      { id: 'log_10', icon: '📡', title: '10 Kayıt', desc: 'Toplam 10 telemetri hamlesine ulaş', goal: 10, val: s => s.logs.length },
+      { id: 'xp_200', icon: '🚀', title: '200 XP', desc: '200 XP seviyesini geç', goal: 200, val: s => s.xp }
+    ];
+
+    // =========================================================================
+    // 5. STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'bequiz_bestudio_v1';
+
+    function createFreshState() {
+      const uid = IdentityStore.getCookie('bq_uid') || IdentityStore.createUid();
+      const sessionHash = IdentityStore.computeSessionHash(uid);
+      const savedNick = IdentityStore.getCookie('bq_nick') || '';
+      const savedAvatar = IdentityStore.getCookie('bq_avatar') || 'bq_av_01';
+      const hasProfile = Boolean(savedNick.trim()) && IdentityStore.getCookie('bq_ready') === '1';
+
+      return {
+        profile: {
+          uid,
+          sessionHash,
+          nickname: savedNick,
+          avatarId: savedAvatar,
+          completedOnboarding: hasProfile
+        },
+        activeModule: 'dilemma',
+        sessionStart: Date.now(),
+        xp: 0,
+        streak: 0,
+        bestStreak: 0,
+        axes: { analytic: 54, intuition: 52, strategy: 55, speed: 51, consistency: 53 },
+        logs: [],
+        iqRuns: [],
+
+        // 01 Dilemma
+        dilemmaCurrent: DilemmaEngine.generate(),
+        dilemmaChoice: null,
+        dilemmaReflex: false,
+        dilemmaTimer: 10,
+
+        // 02 IQ
+        iqInProgress: false,
+        iqTimed: true,
+        iqBatch: [],
+        iqIndex: 0,
+        iqPoints: 0,
+        iqHits: 0,
+        iqTimes: [],
+        iqCatMap: {},
+        iqFeedback: null,
+
+        // 03 Archetype
+        archDeck: ArchetypeEngine.createDeck(),
+        archIndex: 0,
+        archVotes: [],
+        archetypeResult: null,
+
+        // 04 Signal
+        signalCurrent: SignalEngine.nextChallenge(),
+        signalLives: 3,
+        signalCombo: 1,
+        signalScore: 0,
+        signalFeedback: null,
+        signalGameOver: false,
+
+        // 05 Analytics
+        analyticsRange: 'all',
+        analyticsMetric: 'speed',
+        analyticsAxis: 'analytic',
+        analyticsPoint: null,
+        analyticsBadge: null,
+        analyticsFilter: 'ALL'
+      };
+    }
+
+    function loadState() {
+      const base = createFreshState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = {
+            ...base,
+            ...parsed,
+            profile: { ...base.profile, ...(parsed.profile || {}) },
+            axes: { ...base.axes, ...(parsed.axes || {}) }
+          };
+          merged.sessionStart = Date.now();
+          const cNick = IdentityStore.getCookie('bq_nick');
+          const cAv = IdentityStore.getCookie('bq_avatar');
+          if (cNick && cNick.trim()) {
+            merged.profile.nickname = cNick.trim();
+            merged.profile.completedOnboarding = true;
+          }
+          if (cAv) merged.profile.avatarId = cAv;
+          merged.profile.sessionHash = IdentityStore.computeSessionHash(merged.profile.uid);
+          if (!merged.dilemmaCurrent) merged.dilemmaCurrent = DilemmaEngine.generate();
+          if (!merged.signalCurrent) merged.signalCurrent = SignalEngine.nextChallenge();
+          if (!Array.isArray(merged.archDeck) || !merged.archDeck.length) {
+            merged.archDeck = ArchetypeEngine.createDeck();
+          }
+          return merged;
+        }
+      } catch (_) {}
+      return base;
+    }
+
+    let appState = loadState();
+    let stepStartedAt = Date.now();
+    let dilemmaTicker = null;
+    let iqTimerHandle = null;
+    let iqSeconds = 0;
+
+    let selectedDraftAvatar = appState.profile.avatarId || 'bq_av_01';
+    let modalTab = 'profile';
+
+    function persistState() {
+      try {
+        appState.profile.sessionHash = IdentityStore.computeSessionHash(appState.profile.uid);
+        IdentityStore.setCookie('bq_uid', appState.profile.uid, 180);
+        IdentityStore.setCookie('bq_avatar', appState.profile.avatarId, 180);
+        IdentityStore.setCookie('bq_hash', appState.profile.sessionHash, 180);
+        if (appState.profile.nickname) {
+          IdentityStore.setCookie('bq_nick', appState.profile.nickname, 180);
+          IdentityStore.setCookie('bq_ready', appState.profile.completedOnboarding ? '1' : '0', 180);
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function getLevelLabel(xp) {
+      if (xp >= 900) return 'LV.5 USTA';
+      if (xp >= 500) return 'LV.4 MİMAR';
+      if (xp >= 250) return 'LV.3 STRATEJİST';
+      if (xp >= 100) return 'LV.2 ANALİST';
+      return 'LV.1 GÖZLEMCİ';
+    }
+
+    function syncHeader() {
+      const av = getAvatarById(appState.profile.avatarId);
+      document.getElementById('hdrAvatarWrap').innerHTML = av.svg;
+      document.getElementById('hdrNick').textContent = (appState.profile.nickname || '').toUpperCase();
+      document.getElementById('hdrAvCode').textContent = av.code;
+      document.getElementById('hdrLv').textContent = getLevelLabel(appState.xp);
+      document.getElementById('hdrXp').textContent = `${appState.xp} XP`;
+      document.getElementById('hdrStreak').textContent = `SERİ ${appState.streak}`;
+      document.getElementById('hdrHashBadge').textContent = appState.profile.sessionHash.replace('BQ_HASH_', '').slice(0, 10);
+    }
+
+    function recordAction({ moduleName, summary, success = true, xpGain = 10, delta = {} }) {
+      const elapsed = Number(Math.min(35, Math.max(0.4, (Date.now() - stepStartedAt) / 1000)).toFixed(1));
+      stepStartedAt = Date.now();
+
+      const prevLv = getLevelLabel(appState.xp);
+      appState.xp += xpGain;
+      const nextLv = getLevelLabel(appState.xp);
+
+      Object.entries(delta).forEach(([axisKey, amt]) => {
+        if (appState.axes[axisKey] !== undefined) {
+          appState.axes[axisKey] = Math.max(10, Math.min(100, appState.axes[axisKey] + amt));
+        }
+      });
+      if (elapsed < 3.5) {
+        appState.axes.speed = Math.min(100, appState.axes.speed + 2);
+      }
+
+      appState.logs.unshift({
+        id: 'ev_' + Date.now() + '_' + randInt(10, 99),
+        mod: moduleName,
+        note: summary,
+        ok: success,
+        sec: elapsed,
+        xp: xpGain,
+        ts: Date.now()
+      });
+      if (appState.logs.length > 100) appState.logs.pop();
+
+      if (prevLv !== nextLv) {
+        AudioEngine.levelUp();
+        notify(`★ YENİ SEVİYE: ${nextLv}`);
+      }
+
+      syncHeader();
+      persistState();
+      return elapsed;
+    }
+
+    // =========================================================================
+    // 6. ONBOARDING & PROFILE MODAL
+    // =========================================================================
+    function applyOnboardingVisibility() {
+      const needsOnboarding = !appState.profile.completedOnboarding || !appState.profile.nickname.trim();
+      document.body.classList.toggle('onboarding-active', needsOnboarding);
+      const screen = document.getElementById('onboardingScreen');
+      if (needsOnboarding) {
+        screen.classList.remove('hidden');
+        selectedDraftAvatar = appState.profile.avatarId || 'bq_av_01';
+        renderOnboardingPreview();
+        renderOnboardingGrid();
+      } else {
+        screen.classList.add('hidden');
+      }
+      return needsOnboarding;
+    }
+
+    function selectOnboardingAvatar(avatarId) {
+      selectedDraftAvatar = avatarId;
+      AudioEngine.click();
+      renderOnboardingPreview();
+      renderOnboardingGrid();
+    }
+
+    function renderOnboardingPreview() {
+      const av = getAvatarById(selectedDraftAvatar);
+      document.getElementById('onboardSelectedSvg').innerHTML = av.svg;
+      document.getElementById('onboardSelectedName').textContent = `${av.code} • ${av.title}`;
+      document.getElementById('onboardSelectedGroup').textContent = av.groupLabel;
+    }
+
+    function renderOnboardingGrid() {
+      const grid = document.getElementById('onboardAvatarGrid');
+      grid.innerHTML = AVATAR_LIBRARY.map(av => {
+        const active = av.id === selectedDraftAvatar;
+        return `
+          <button
+            type="button"
+            onclick="selectOnboardingAvatar('${av.id}')"
+            title="${av.code} ${av.title}"
+            class="p-1.5 border flex flex-col items-center gap-1 transition ${
+              active
+                ? 'border-[#00f0d8] bg-[#00f0d8]/20 ring-1 ring-[#00f0d8]'
+                : 'border-[#232b40] bg-[#0f121b] hover:border-[#ff5c38]'
+            }"
+          >
+            <div class="svg-avatar-frame w-11 h-11 sm:w-12 sm:h-12 border border-[#232b40] bg-[#090a0f] overflow-hidden">${av.svg}</div>
+            <span class="font-mono text-[10px] font-bold ${active ? 'text-[#00f0d8]' : 'text-slate-400'}">${av.code}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickRandomOnboarding() {
+      const prefixes = ['Siber', 'Kaos', 'Astra', 'Volt', 'Gölge', 'Kuantum', 'Piksel', 'Neon', 'Delta', 'Fırtına'];
+      const suffixes = ['Tilki', 'Kurt', 'Baykuş', 'Kod', 'Sinyal', 'Prizma', 'Bot', 'Avcı', 'Çekirdek', 'İz'];
+      const nickInput = document.getElementById('onboardNicknameInput');
+      nickInput.value = `${pickRandom(prefixes)}${pickRandom(suffixes)}${randInt(10, 99)}`;
+      selectedDraftAvatar = pickRandom(AVATAR_LIBRARY).id;
+      document.getElementById('onboardError').classList.add('hidden');
+      AudioEngine.success();
+      renderOnboardingPreview();
+      renderOnboardingGrid();
+    }
+
+    function saveOnboardingProfile() {
+      const input = document.getElementById('onboardNicknameInput');
+      const errBox = document.getElementById('onboardError');
+      const nick = input.value.trim().replace(/\s+/g, ' ');
+      if (nick.length < 2) {
+        errBox.textContent = 'Lütfen en az 2 karakterlik bir takma ad gir.';
+        errBox.classList.remove('hidden');
+        AudioEngine.fail();
+        return;
+      }
+      errBox.classList.add('hidden');
+      appState.profile.nickname = nick;
+      appState.profile.avatarId = selectedDraftAvatar;
+      appState.profile.completedOnboarding = true;
+      appState.profile.sessionHash = IdentityStore.computeSessionHash(appState.profile.uid);
+      stepStartedAt = Date.now();
+      persistState();
+      syncHeader();
+      applyOnboardingVisibility();
+      AudioEngine.levelUp();
+      notify(`${nick} kaydedildi • Hoş geldin`);
+      renderView();
+    }
+
+    function openProfileModal(mode = 'profile') {
+      modalTab = mode;
+      selectedDraftAvatar = appState.profile.avatarId;
+      AudioEngine.click();
+      document.getElementById('profileModal').classList.remove('hidden');
+      drawProfileModal();
+    }
+
+    function closeProfileModal() {
+      AudioEngine.click();
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function setModalMode(mode) {
+      modalTab = mode;
+      AudioEngine.click();
+      drawProfileModal();
+    }
+
+    function saveModalProfile() {
+      const inp = document.getElementById('modalNickInput');
+      const nick = (inp ? inp.value : '').trim();
+      if (nick.length < 2) {
+        notify('Takma ad en az 2 karakter olmalı');
+        return;
+      }
+      appState.profile.nickname = nick;
+      appState.profile.avatarId = selectedDraftAvatar;
+      appState.profile.completedOnboarding = true;
+      persistState();
+      syncHeader();
+      AudioEngine.success();
+      notify('Profil güncellendi');
+      renderView();
+    }
+
+    function resetEntireProfile() {
+      ['bq_uid', 'bq_nick', 'bq_avatar', 'bq_hash', 'bq_ready'].forEach(k => IdentityStore.clearCookie(k));
+      localStorage.removeItem(STORAGE_KEY);
+      appState = createFreshState();
+      selectedDraftAvatar = 'bq_av_01';
+      closeProfileModal();
+      syncHeader();
+      applyOnboardingVisibility();
+      document.getElementById('onboardNicknameInput').value = '';
+      AudioEngine.click();
+      notify('Profil sıfırlandı');
+    }
+
+    function drawProfileModal() {
+      document.getElementById('modalTabProfile').className = modalTab === 'profile'
+        ? 'px-3 py-1.5 font-extrabold border border-[#00f0d8] bg-[#00f0d8]/20 text-[#00f0d8]'
+        : 'px-3 py-1.5 font-extrabold border border-[#232b40] text-slate-400 hover:text-white';
+      document.getElementById('modalTabSession').className = modalTab === 'session'
+        ? 'px-3 py-1.5 font-extrabold border border-[#ff5c38] bg-[#ff5c38]/20 text-[#ff5c38]'
+        : 'px-3 py-1.5 font-extrabold border border-[#232b40] text-slate-400 hover:text-white';
+
+      const body = document.getElementById('profileModalBody');
+      if (modalTab === 'profile') {
+        const curAv = getAvatarById(selectedDraftAvatar);
+        body.innerHTML = `
+          <div class="flex flex-col sm:flex-row items-center gap-4 p-4 border border-[#232b40] bg-[#090a0f]">
+            <div class="svg-avatar-frame w-16 h-16 border border-[#00f0d8] bg-[#090a0f] shrink-0">${curAv.svg}</div>
+            <div class="flex-1 w-full space-y-2">
+              <label class="block font-mono text-[10px] text-[#00f0d8]">TAKMA AD</label>
+              <div class="flex gap-2">
+                <input id="modalNickInput" type="text" maxlength="22" value="${appState.profile.nickname.replace(/"/g, '&quot;')}"
+                  class="flex-1 px-3 py-2 bg-[#0f121b] border border-[#232b40] focus:border-[#00f0d8] outline-none font-mono text-sm font-bold text-white" />
+                <button type="button" onclick="saveModalProfile()" class="px-4 py-2 bg-[#00f0d8] text-[#090a0f] font-mono text-xs font-black">KAYDET</button>
+              </div>
+              <div class="font-mono text-[11px] text-slate-400">Seçili: <span class="text-[#ff5c38]">${curAv.code} ${curAv.title}</span></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-5 sm:grid-cols-8 gap-2 max-h-60 overflow-y-auto p-2 border border-[#232b40] bg-[#090a0f]">
+            ${AVATAR_LIBRARY.map(av => {
+              const sel = av.id === selectedDraftAvatar;
+              return `
+                <button type="button" onclick="selectedDraftAvatar='${av.id}';drawProfileModal()" title="${av.code} ${av.title}"
+                  class="p-1 border flex flex-col items-center gap-0.5 ${sel ? 'border-[#00f0d8] bg-[#00f0d8]/20' : 'border-[#232b40] bg-[#0f121b] hover:border-[#ff5c38]'}">
+                  <div class="svg-avatar-frame w-10 h-10 overflow-hidden">${av.svg}</div>
+                  <span class="font-mono text-[9px] ${sel ? 'text-[#00f0d8] font-bold' : 'text-slate-400'}">${av.code}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="pt-2 border-t border-[#232b40] flex justify-end">
+            <button type="button" onclick="resetEntireProfile()" class="px-4 py-2 border border-[#ff5c38] bg-[#ff5c38]/15 text-[#ff5c38] font-mono text-xs font-extrabold">
+              PROFİLİ SIFIRLA & ÇIKIŞ
+            </button>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="p-4 border border-[#00f0d8]/40 bg-[#090a0f] space-y-2 font-mono text-xs">
+            <div class="text-[#00f0d8] font-extrabold">ÇEREZ & OTURUM İMZASI</div>
+            <div class="text-slate-300">UID: <span class="text-white">${appState.profile.uid}</span></div>
+            <div class="text-slate-300 break-all">HASH: <span class="text-[#ffb020]">${appState.profile.sessionHash}</span></div>
+            <div class="text-slate-300">ÇEREZ: <span class="text-[#00f0d8]">${document.cookie || 'boş'}</span></div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="resetEntireProfile()" class="px-4 py-2.5 border border-[#ff5c38] bg-[#ff5c38]/15 text-[#ff5c38] font-mono text-xs font-extrabold">
+              TÜM VERİLERİ TEMİZLE
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function setModule(modKey) {
+      clearInterval(dilemmaTicker);
+      clearInterval(iqTimerHandle);
+      appState.activeModule = modKey;
+      stepStartedAt = Date.now();
+      AudioEngine.click();
+      persistState();
+      renderView();
+      scrollTopSmooth();
+    }
+
+    function toggleAudio() {
+      AudioEngine.enabled = !AudioEngine.enabled;
+      document.getElementById('audioBtnLabel').textContent = AudioEngine.enabled ? 'SES: AÇIK' : 'SES: KAPALI';
+      if (AudioEngine.enabled) AudioEngine.click();
+      notify(AudioEngine.enabled ? 'Ses efektleri açık' : 'Ses efektleri kapalı');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (applyOnboardingVisibility()) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+      if (!document.getElementById('profileModal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeProfileModal();
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (appState.activeModule === 'dilemma' && appState.dilemmaChoice) {
+          e.preventDefault();
+          advanceDilemma();
+        } else if (appState.activeModule === 'iq' && appState.iqInProgress && appState.iqFeedback) {
+          e.preventDefault();
+          advanceIq();
+        } else if (appState.activeModule === 'signal' && appState.signalFeedback && !appState.signalGameOver) {
+          e.preventDefault();
+          advanceSignal();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 8. MODULE 01: DILEMMA FLOW
+    // =========================================================================
+    function startDilemmaCountdown() {
+      clearInterval(dilemmaTicker);
+      if (!appState.dilemmaReflex || appState.dilemmaChoice) return;
+      appState.dilemmaTimer = 10;
+      dilemmaTicker = setInterval(() => {
+        appState.dilemmaTimer -= 1;
+        const badge = document.getElementById('dilemmaTimerVal');
+        if (badge) badge.textContent = `${appState.dilemmaTimer}SN`;
+        if (appState.dilemmaTimer <= 0) {
+          clearInterval(dilemmaTicker);
+          chooseDilemma('a', true);
+        }
+      }, 1000);
+    }
+
+    function chooseDilemma(side, timedOut = false) {
+      if (appState.dilemmaChoice) return;
+      clearInterval(dilemmaTicker);
+      appState.dilemmaChoice = side;
+      const cur = appState.dilemmaCurrent;
+      const picked = side === 'a' ? cur.a : cur.b;
+
+      appState.streak += 1;
+      appState.bestStreak = Math.max(appState.bestStreak, appState.streak);
+      AudioEngine.success();
+
+      const gain = appState.dilemmaReflex ? 24 : 14;
+      recordAction({
+        moduleName: 'İkilem',
+        summary: `${cur.tag} [${side.toUpperCase()}]`,
+        success: true,
+        xpGain: gain,
+        delta: picked.delta
+      });
+      notify(`+${gain} XP • ${timedOut ? 'Süre doldu' : 'İLERLE ile devam et'}`);
+      renderView();
+    }
+
+    function advanceDilemma() {
+      clearInterval(dilemmaTicker);
+      appState.dilemmaCurrent = DilemmaEngine.generate();
+      appState.dilemmaChoice = null;
+      stepStartedAt = Date.now();
+      AudioEngine.click();
+      persistState();
+      renderView();
+      scrollTopSmooth();
+    }
+
+    function toggleDilemmaReflex() {
+      clearInterval(dilemmaTicker);
+      appState.dilemmaReflex = !appState.dilemmaReflex;
+      appState.dilemmaChoice = null;
+      AudioEngine.click();
+      renderView();
+    }
+
+    function renderDilemmaView() {
+      if (!appState.dilemmaCurrent) appState.dilemmaCurrent = DilemmaEngine.generate();
+      const d = appState.dilemmaCurrent;
+      const ch = appState.dilemmaChoice;
+      const chosenObj = ch === 'a' ? d.a : (ch === 'b' ? d.b : null);
+      setTimeout(startDilemmaCountdown, 20);
+
+      return `
+        <section class="anim-enter space-y-5">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#232b40] pb-4">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-5xl sm:text-7xl font-black text-[#00f0d8] leading-none">01</span>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-[#ff5c38]">KOMBINATORYAL SENARYO ÜRETİCİ</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">İKİLEM AKIŞI</h2>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="advanceDilemma()" class="px-3.5 py-2 border border-[#00f0d8] bg-[#00f0d8]/15 hover:bg-[#00f0d8]/25 font-mono text-xs font-extrabold text-[#00f0d8] transition">
+                🎲 YENİ İKİLEM ÜRET
+              </button>
+              <button type="button" onclick="toggleDilemmaReflex()" class="px-3.5 py-2 border font-mono text-xs font-extrabold transition ${
+                appState.dilemmaReflex ? 'border-[#ff5c38] bg-[#ff5c38]/20 text-[#ff5c38]' : 'border-[#232b40] bg-[#0f121b] text-slate-300 hover:border-[#ff5c38]'
+              }">
+                ${appState.dilemmaReflex ? '⚡ 10SN REFLEKS: AÇIK' : '⚡ 10SN REFLEKS: KAPALI'}
+              </button>
+            </div>
+          </div>
+
+          <div class="border border-[#00f0d8]/40 bg-[#0f121b]">
+            <div class="px-4 sm:px-6 py-2.5 border-b border-[#232b40] flex items-center justify-between font-mono text-xs">
+              <span class="text-[#00f0d8] font-extrabold">[ ${d.tag} ]</span>
+              ${appState.dilemmaReflex && !ch ? `<span id="dilemmaTimerVal" class="px-2 py-0.5 border border-[#ff5c38] bg-[#ff5c38]/20 text-[#ff5c38] font-black">${appState.dilemmaTimer}SN</span>` : `<span class="text-slate-400">HIZLI KARAR</span>`}
+            </div>
+
+            <div class="p-5 sm:p-8">
+              <p class="text-lg sm:text-2xl font-extrabold text-white leading-snug">${d.prompt}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 border-t border-[#232b40] divide-y md:divide-y-0 md:divide-x divide-[#232b40]">
+              <button type="button" onclick="chooseDilemma('a')" class="relative text-left p-5 sm:p-7 transition overflow-hidden ${ch === 'a' ? 'bg-[#00f0d8]/18' : 'hover:bg-[#141926]'}">
+                ${ch ? `<div class="absolute inset-y-0 left-0 bg-[#00f0d8]/15 transition-all duration-500" style="width:${d.a.pct}%"></div>` : ''}
+                <div class="relative flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-mono text-xs font-black text-[#00f0d8] mb-1.5">SEÇENEK A</div>
+                    <div class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed">${d.a.text}</div>
+                  </div>
+                  <span class="font-mono text-lg font-black text-[#00f0d8] shrink-0">${ch ? `%${d.a.pct}` : '→'}</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="chooseDilemma('b')" class="relative text-left p-5 sm:p-7 transition overflow-hidden ${ch === 'b' ? 'bg-[#ff5c38]/18' : 'hover:bg-[#141926]'}">
+                ${ch ? `<div class="absolute inset-y-0 left-0 bg-[#ff5c38]/15 transition-all duration-500" style="width:${d.b.pct}%"></div>` : ''}
+                <div class="relative flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-mono text-xs font-black text-[#ff5c38] mb-1.5">SEÇENEK B</div>
+                    <div class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed">${d.b.text}</div>
+                  </div>
+                  <span class="font-mono text-lg font-black text-[#ff5c38] shrink-0">${ch ? `%${d.b.pct}` : '→'}</span>
+                </div>
+              </button>
+            </div>
+
+            ${ch ? `
+              <div class="anim-enter border-t border-[#00f0d8]/50 bg-[#090a0f] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-xs sm:text-sm text-slate-200"><strong class="font-mono text-[#00f0d8]">ANALİZ:</strong> ${chosenObj.feedback}</p>
+                <button type="button" onclick="advanceDilemma()" class="px-6 py-3.5 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs font-black uppercase tracking-wider shrink-0 transition">
+                  İLERLE / SONRAKİ →
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 9. MODULE 02: COGNITIVE & IQ LAB
+    // =========================================================================
+    function startIqTest(timed = true) {
+      appState.iqInProgress = true;
+      appState.iqTimed = timed;
+      appState.iqBatch = IqEngine.generateBatch();
+      appState.iqIndex = 0;
+      appState.iqPoints = 0;
+      appState.iqHits = 0;
+      appState.iqTimes = [];
+      appState.iqCatMap = {};
+      appState.iqFeedback = null;
+      iqSeconds = 0;
+      stepStartedAt = Date.now();
+      AudioEngine.click();
+
+      clearInterval(iqTimerHandle);
+      if (timed) {
+        iqTimerHandle = setInterval(() => {
+          iqSeconds += 1;
+          const el = document.getElementById('iqTimerDisplay');
+          if (el) el.textContent = `${iqSeconds}SN`;
+        }, 1000);
+      }
+      renderView();
+    }
+
+    function answerIq(idx) {
+      if (appState.iqFeedback) return;
+      const q = appState.iqBatch[appState.iqIndex];
+      const isRight = idx === q.answerIndex;
+
+      if (!appState.iqCatMap[q.category]) appState.iqCatMap[q.category] = { total: 0, right: 0 };
+      appState.iqCatMap[q.category].total += 1;
+
+      if (isRight) {
+        appState.iqHits += 1;
+        appState.iqPoints += q.points;
+        appState.iqCatMap[q.category].right += 1;
+        appState.streak += 1;
+        appState.bestStreak = Math.max(appState.bestStreak, appState.streak);
+        AudioEngine.success();
+      } else {
+        appState.streak = 0;
+        AudioEngine.fail();
+      }
+
+      const dur = recordAction({
+        moduleName: 'IQ',
+        summary: `${q.category} (${isRight ? 'Doğru' : 'Yanlış'})`,
+        success: isRight,
+        xpGain: isRight ? 20 : 5,
+        delta: isRight ? { analytic: 4, strategy: 3 } : { analytic: -1 }
+      });
+      appState.iqTimes.push(dur);
+      appState.iqFeedback = {
+        ok: isRight,
+        pickedIdx: idx,
+        correctIdx: q.answerIndex,
+        explain: q.explain,
+        lastOne: appState.iqIndex + 1 >= appState.iqBatch.length
+      };
+      persistState();
+      renderView();
+    }
+
+    function advanceIq() {
+      if (!appState.iqFeedback) return;
+      const wasLast = appState.iqFeedback.lastOne;
+      appState.iqFeedback = null;
+      stepStartedAt = Date.now();
+      AudioEngine.click();
+
+      if (!wasLast) {
+        appState.iqIndex += 1;
+        renderView();
+        scrollTopSmooth();
+      } else {
+        clearInterval(iqTimerHandle);
+        const maxScore = appState.iqBatch.reduce((acc, item) => acc + item.points, 0);
+        const ratio = appState.iqPoints / Math.max(1, maxScore);
+        const avgSec = Number((appState.iqTimes.reduce((a, b) => a + b, 0) / Math.max(1, appState.iqTimes.length)).toFixed(1));
+        const bonus = appState.iqTimed && avgSec < 12 ? 6 : 0;
+        const iqScore = Math.min(148, Math.max(82, Math.round(88 + ratio * 52 + bonus)));
+        const percentile = Math.min(99.5, Math.max(15, Number(((iqScore - 70) / 78 * 98).toFixed(1))));
+        const accuracy = Math.round((appState.iqHits / appState.iqBatch.length) * 100);
+
+        appState.iqRuns.push({
+          iq: iqScore,
+          percentile,
+          accuracy,
+          avgSec,
+          cats: JSON.parse(JSON.stringify(appState.iqCatMap)),
+          ts: Date.now()
+        });
+        appState.iqInProgress = false;
+        AudioEngine.levelUp();
+        persistState();
+        syncHeader();
+        notify(`IQ Endeksi: ${iqScore}`);
+        renderView();
+        scrollTopSmooth();
+      }
+    }
+
+    function renderIqView() {
+      if (appState.iqInProgress) {
+        const q = appState.iqBatch[appState.iqIndex];
+        const fb = appState.iqFeedback;
+        return `
+          <section class="anim-enter space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#232b40] pb-4">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-5xl font-black text-[#ff5c38] leading-none">02</span>
+                <div>
+                  <div class="font-mono text-[11px] font-bold text-[#00f0d8]">[ ${q.category.toUpperCase()} ] • SORU ${appState.iqIndex + 1}/${appState.iqBatch.length}</div>
+                  <h2 class="text-xl sm:text-2xl font-black text-white">PROSEDÜREL BİLİŞSEL TEST</h2>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 font-mono text-xs font-extrabold">
+                ${appState.iqTimed ? `<span id="iqTimerDisplay" class="px-3 py-1.5 border border-[#ff5c38] bg-[#ff5c38]/15 text-[#ff5c38]">${iqSeconds}SN</span>` : ''}
+                <span class="px-3 py-1.5 border border-[#232b40] bg-[#0f121b] text-[#ffb020]">+${q.points} PUAN</span>
+              </div>
+            </div>
+
+            <div class="border border-[#ff5c38]/40 bg-[#0f121b] p-5 sm:p-8 space-y-6">
+              <p class="text-lg sm:text-2xl font-extrabold text-white leading-snug">${q.prompt}</p>
+
+              ${q.matrix ? `
+                <div class="grid grid-cols-3 gap-2 max-w-[240px] border border-[#00f0d8]/45 bg-[#090a0f] p-3">
+                  ${q.matrix.flat().map(cell => `
+                    <div class="h-12 flex items-center justify-center font-mono font-black text-lg border ${
+                      cell === '?' ? 'border-[#ff5c38] bg-[#ff5c38]/20 text-[#ff5c38]' : 'border-[#232b40] bg-[#141926] text-white'
+                    }">${cell}</div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${q.options.map((opt, i) => {
+                  let style = 'border-[#232b40] hover:border-[#00f0d8] bg-[#141926] text-white';
+                  if (fb) {
+                    if (i === fb.correctIdx) style = 'border-[#00f0d8] bg-[#00f0d8]/20 text-[#00f0d8]';
+                    else if (i === fb.pickedIdx) style = 'border-[#ff5c38] bg-[#ff5c38]/20 text-[#ff5c38]';
+                    else style = 'border-[#232b40] bg-[#090a0f] text-slate-500';
+                  }
+                  return `
+                    <button type="button" onclick="answerIq(${i})" class="p-4 border text-left transition flex items-center gap-3 ${style}">
+                      <span class="font-mono text-xs font-black px-2 py-1 border border-current">0${i + 1}</span>
+                      <span class="text-sm sm:text-base font-bold">${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${fb ? `
+                <div class="anim-enter border-t border-[#232b40] pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="font-mono text-xs font-black ${fb.ok ? 'text-[#00f0d8]' : 'text-[#ff5c38]'}">
+                      ${fb.ok ? '✓ DOĞRU YANIT' : '✕ AÇIKLAMA'}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-200">${fb.explain}</p>
+                  </div>
+                  <button type="button" onclick="advanceIq()" class="px-6 py-3.5 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs font-black uppercase tracking-wider shrink-0 transition">
+                    ${fb.lastOne ? 'SONUCU GÖR →' : 'İLERLE / SONRAKİ →'}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      const lastRun = appState.iqRuns.length ? appState.iqRuns[appState.iqRuns.length - 1] : null;
+      return `
+        <section class="anim-enter space-y-5">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#232b40] pb-4">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-5xl sm:text-7xl font-black text-[#ff5c38] leading-none">02</span>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-[#00f0d8]">DİZİ • MATRİS • ÇIKARIM • ORAN • KURAL</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">BİLİŞSEL IQ LABORATUVARI</h2>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="startIqTest(true)" class="px-4 py-2.5 bg-[#ff5c38] hover:bg-[#ff7354] text-[#090a0f] font-mono text-xs font-black transition">
+                ▶ SÜRELİ TEST BAŞLAT
+              </button>
+              <button type="button" onclick="startIqTest(false)" class="px-4 py-2.5 border border-[#232b40] hover:border-[#00f0d8] bg-[#0f121b] font-mono text-xs font-bold text-slate-200 transition">
+                SÜRESİZ ÇÖZ
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 border border-[#232b40] bg-[#0f121b] divide-y lg:divide-y-0 lg:divide-x divide-[#232b40]">
+            <div class="lg:col-span-7 p-5 sm:p-7 space-y-4">
+              <div class="font-mono text-xs font-extrabold text-[#00f0d8]">// HER TURDA YENİDEN ÜRETİLEN SORULAR</div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Sayı dizileri, 3×3 matris örüntüleri, mantıksal çıkarımlar, oran-hız problemleri ve sembol/kural dönüşümleri her testte yeniden üretilir. Her cevaptan sonra <strong>İLERLE / SONRAKİ →</strong> butonu açılır.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
+                <div class="p-3 border border-[#232b40] bg-[#090a0f] text-[#00f0d8]">SAYI DİZİSİ</div>
+                <div class="p-3 border border-[#232b40] bg-[#090a0f] text-[#ff5c38]">3×3 MATRİS</div>
+                <div class="p-3 border border-[#232b40] bg-[#090a0f] text-[#ffb020]">KURAL & ORAN</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-5 sm:p-7 bg-[#090a0f]/80 flex flex-col justify-between space-y-4">
+              ${lastRun ? `
+                <div>
+                  <div class="font-mono text-[11px] text-[#ffb020]">SON IQ SONUCU</div>
+                  <div class="flex items-baseline gap-3 mt-1">
+                    <span class="font-mono text-5xl font-black text-white">${lastRun.iq}</span>
+                    <span class="font-mono text-xs text-[#00f0d8]">%${lastRun.percentile}</span>
+                  </div>
+                  <div class="font-mono text-xs text-slate-400 mt-1">İsabet: %${lastRun.accuracy} • Ort: ${lastRun.avgSec}sn</div>
+                </div>
+                <div class="space-y-2 border-t border-[#232b40] pt-3">
+                  ${Object.entries(lastRun.cats).map(([cat, st]) => {
+                    const p = Math.round((st.right / Math.max(1, st.total)) * 100);
+                    return `
+                      <div class="font-mono text-[11px]">
+                        <div class="flex justify-between text-slate-300 mb-1">
+                          <span>${cat}</span>
+                          <span class="text-[#00f0d8]">${st.right}/${st.total}</span>
+                        </div>
+                        <div class="h-1.5 bg-[#141926]"><div class="h-full bg-[#00f0d8]" style="width:${p}%"></div></div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="my-auto py-6 text-center space-y-2">
+                  <div class="font-mono text-3xl font-black text-slate-700">IQ —</div>
+                  <p class="font-mono text-xs text-slate-400">Henüz IQ testi çözülmedi.</p>
+                </div>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 10. MODULE 03: ARCHETYPE MIRROR
+    // =========================================================================
+    function chooseArchetypeChoice(idx) {
+      const stepItem = appState.archDeck[appState.archIndex];
+      const chosen = stepItem.choices[idx];
+      appState.archVotes.push(chosen.arch);
+      appState.archIndex += 1;
+      AudioEngine.click();
+
+      recordAction({
+        moduleName: 'Arketip',
+        summary: `${stepItem.dimension} -> ${chosen.arch}`,
+        success: true,
+        xpGain: 12,
+        delta: chosen.delta
+      });
+
+      if (appState.archIndex >= appState.archDeck.length) {
+        const tallies = { ARCHITECT: 0, EXPLORER: 0, CATALYST: 0, BALANCER: 0 };
+        appState.archVotes.forEach(a => { tallies[a] = (tallies[a] || 0) + 1; });
+        const ranked = Object.entries(tallies).sort((a, b) => b[1] - a[1]);
+        appState.archetypeResult = { primary: ranked[0][0], secondary: ranked[1][0], tallies };
+        AudioEngine.levelUp();
+        notify('Arketip profili hazır');
+      }
+      persistState();
+      renderView();
+      scrollTopSmooth();
+    }
+
+    function resetArchetypeRun() {
+      appState.archDeck = ArchetypeEngine.createDeck();
+      appState.archIndex = 0;
+      appState.archVotes = [];
+      appState.archetypeResult = null;
+      stepStartedAt = Date.now();
+      AudioEngine.click();
+      persistState();
+      renderView();
+      scrollTopSmooth();
+    }
+
+    function renderArchetypeView() {
+      if (appState.archetypeResult) {
+        const pri = ArchetypeEngine.profiles[appState.archetypeResult.primary];
+        const sec = ArchetypeEngine.profiles[appState.archetypeResult.secondary];
+        return `
+          <section class="anim-enter space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#232b40] pb-4">
+              <div class="flex items-baseline gap-4">
+                <span class="font-mono text-5xl sm:text-7xl font-black text-[#ffb020] leading-none">03</span>
+                <div>
+                  <div class="font-mono text-[11px] font-bold text-[#00f0d8]">${(appState.profile.nickname || '').toUpperCase()} • BASKIN ARKETİP</div>
+                  <h2 class="text-2xl sm:text-4xl font-black text-white">${pri.title}</h2>
+                </div>
+              </div>
+              <button type="button" onclick="resetArchetypeRun()" class="px-4 py-2.5 border border-[#ffb020] bg-[#ffb020]/15 hover:bg-[#ffb020]/25 font-mono text-xs font-extrabold text-[#ffb020] transition">
+                ↻ YENİDEN ANALİZ ET
+              </button>
+            </div>
+
+            <div class="border border-[#ffb020]/45 bg-[#0f121b] p-5 sm:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 border border-[#ffb020] bg-[#ffb020]/15 text-[#ffb020] font-extrabold">${pri.tag}</span>
+                <span class="text-[#00f0d8]">İKİNCİL EĞİLİM: ${sec.title}</span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${pri.summary}</p>
+              <div class="p-4 border-l-4 border-[#00f0d8] bg-[#090a0f] font-mono text-xs text-[#00f0d8]">
+                İPUCU: ${pri.tip}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const stepItem = appState.archDeck[appState.archIndex];
+      return `
+        <section class="anim-enter space-y-5">
+          <div class="flex items-end justify-between border-b border-[#232b40] pb-4">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-5xl sm:text-7xl font-black text-[#ffb020] leading-none">03</span>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-[#ffb020]">[ ${stepItem.dimension} ] • ADIM ${appState.archIndex + 1}/${appState.archDeck.length}</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">ARKETİP AYNASI</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="border border-[#ffb020]/40 bg-[#0f121b] p-5 sm:p-8 space-y-5">
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white">${stepItem.question}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${stepItem.choices.map((ch, i) => `
+                <button type="button" onclick="chooseArchetypeChoice(${i})" class="p-4 border border-[#232b40] hover:border-[#ffb020] bg-[#141926] hover:bg-[#ffb020]/10 text-left transition flex items-start gap-3">
+                  <span class="font-mono text-xs font-black text-[#ffb020] mt-0.5">0${i + 1}</span>
+                  <span class="text-sm font-bold text-slate-100 leading-snug">${ch.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 11. MODULE 04: SIGNAL / REFLEX
+    // =========================================================================
+    function answerSignal(idx) {
+      if (appState.signalFeedback || appState.signalGameOver) return;
+      const item = appState.signalCurrent;
+      const ok = idx === item.answerIndex;
+
+      if (ok) {
+        const pts = 15 * appState.signalCombo;
+        appState.signalScore += pts;
+        appState.signalCombo = Math.min(5, appState.signalCombo + 1);
+        appState.streak += 1;
+        appState.bestStreak = Math.max(appState.bestStreak, appState.streak);
+        appState.signalFeedback = { ok: true, text: `İSABET (+${pts} XP) • ${item.detail}` };
+        AudioEngine.success();
+        recordAction({
+          moduleName: 'Sinyal',
+          summary: `${item.tag} x${appState.signalCombo - 1}`,
+          success: true,
+          xpGain: pts,
+          delta: { speed: 4, intuition: 3 }
+        });
+      } else {
+        appState.signalLives -= 1;
+        appState.signalCombo = 1;
+        appState.streak = 0;
+        AudioEngine.fail();
+        recordAction({
+          moduleName: 'Sinyal',
+          summary: `${item.tag} (Hatalı)`,
+          success: false,
+          xpGain: 3,
+          delta: { consistency: -2 }
+        });
+        if (appState.signalLives <= 0) {
+          appState.signalGameOver = true;
+          appState.signalFeedback = { ok: false, text: `CAN BİTTİ • Doğru cevap: ${item.options[item.answerIndex]} (${item.detail})` };
+        } else {
+          appState.signalFeedback = { ok: false, text: `KAÇIRILDI • Kalan Can: ${appState.signalLives} (${item.detail})` };
+        }
+      }
+      persistState();
+      renderView();
+    }
+
+    function advanceSignal() {
+      appState.signalCurrent = SignalEngine.nextChallenge();
+      appState.signalFeedback = null;
+      stepStartedAt = Date.now();
+      AudioEngine.click();
+      persistState();
+      renderView();
+      scrollTopSmooth();
+    }
+
+    function restartSignal() {
+      appState.signalLives = 3;
+      appState.signalCombo = 1;
+      appState.signalScore = 0;
+      appState.signalFeedback = null;
+      appState.signalGameOver = false;
+      appState.signalCurrent = SignalEngine.nextChallenge();
+      stepStartedAt = Date.now();
+      AudioEngine.click();
+      persistState();
+      renderView();
+      scrollTopSmooth();
+    }
+
+    function renderSignalView() {
+      if (!appState.signalCurrent) appState.signalCurrent = SignalEngine.nextChallenge();
+      const item = appState.signalCurrent;
+      const fb = appState.signalFeedback;
+
+      return `
+        <section class="anim-enter space-y-5">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#232b40] pb-4">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-5xl sm:text-7xl font-black text-[#00f0d8] leading-none">04</span>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-[#ff5c38]">STROOP • ASAL • KAT • BİNER • TERS KURAL • SERİ</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">HIZLI SİNYAL</h2>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-xs font-extrabold">
+              <span class="px-3 py-1.5 border border-[#ff5c38] bg-[#ff5c38]/15 text-[#ff5c38]">CAN: ${'■'.repeat(Math.max(0, appState.signalLives))}${'□'.repeat(Math.max(0, 3 - appState.signalLives))}</span>
+              <span class="px-3 py-1.5 border border-[#ffb020] bg-[#ffb020]/15 text-[#ffb020]">KOMBO x${appState.signalCombo}</span>
+              <span class="px-3 py-1.5 border border-[#00f0d8] bg-[#00f0d8]/15 text-[#00f0d8]">SKOR ${appState.signalScore}</span>
+            </div>
+          </div>
+
+          <div class="border border-[#00f0d8]/40 bg-[#0f121b] p-5 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#00f0d8] font-extrabold">[ ${item.tag} ]</span>
+              <button type="button" onclick="advanceSignal()" class="text-slate-400 hover:text-[#ffb020]">↻ SİNYAL ATLA</button>
+            </div>
+
+            <div class="border border-[#232b40] bg-[#090a0f] p-6 text-center space-y-3">
+              <div class="font-mono text-sm sm:text-lg font-bold text-slate-100">${item.prompt}</div>
+              ${item.stroopText ? `<div class="text-3xl sm:text-5xl font-black tracking-widest pt-1" style="color:${item.stroopHex}">${item.stroopText}</div>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${item.options.map((opt, i) => {
+                let cls = 'border-[#232b40] hover:border-[#00f0d8] bg-[#141926] text-white';
+                if (fb) {
+                  cls = i === item.answerIndex ? 'border-[#00f0d8] bg-[#00f0d8]/20 text-[#00f0d8]' : 'border-[#232b40] bg-[#090a0f] text-slate-500';
+                }
+                return `<button type="button" onclick="answerSignal(${i})" class="p-4 border font-mono text-base font-black transition ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+
+            ${fb ? `
+              <div class="anim-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#232b40] pt-5">
+                <span class="font-mono text-xs font-bold ${fb.ok ? 'text-[#00f0d8]' : 'text-[#ff5c38]'}">${fb.text}</span>
+                ${appState.signalGameOver
+                  ? `<button type="button" onclick="restartSignal()" class="px-6 py-3.5 bg-[#ff5c38] text-[#090a0f] font-mono text-xs font-black uppercase">YENİDEN BAŞLAT →</button>`
+                  : `<button type="button" onclick="advanceSignal()" class="px-6 py-3.5 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs font-black uppercase tracking-wider">İLERLE / SONRAKİ →</button>`
+                }
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 12. MODULE 05: ANALYTICS & TELEMETRY
+    // =========================================================================
+    const AXIS_DETAILS = {
+      analytic: { title: 'ANALİTİK DERİNLİK', note: 'Sayısal örüntüler, matris yapıları ve çıkarım doğruluğu.' },
+      intuition: { title: 'SEZGİSEL SENTEZ', note: 'Hızlı bağlantılar ve belirsizlikte yön bulma kapasitesi.' },
+      strategy: { title: 'STRATEJİK ÖNGÖRÜ', note: 'Uzun vadeli kazanım ve kademeli ilerleme dengesi.' },
+      speed: { title: 'TEPKİ HIZI', note: 'Sinyal ve karar anlarındaki hız ve kombo performansı.' },
+      consistency: { title: 'KARAR TUTARLILIĞI', note: 'Süreklilik ve düşük hata sapması disiplini.' }
+    };
+
+    function scopedLogs() {
+      if (appState.analyticsRange === 'last10') return appState.logs.slice(0, 10);
+      if (appState.analyticsRange === 'session') return appState.logs.filter(x => x.ts >= appState.sessionStart);
+      return appState.logs;
+    }
+
+    function drawRadar(axes) {
+      const cx = 140, cy = 132, maxR = 80;
+      const keys = [
+        ['analytic', 'ANALİTİK'],
+        ['intuition', 'SEZGİ'],
+        ['strategy', 'STRATEJİ'],
+        ['speed', 'HIZ'],
+        ['consistency', 'TUTARLILIK']
+      ];
+      const step = (Math.PI * 2) / keys.length;
+      const pointAt = (val, idx, scale = 1) => {
+        const angle = idx * step - Math.PI / 2;
+        const r = (val / 100) * maxR * scale;
+        return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+      };
+
+      const rings = [0.25, 0.5, 0.75, 1].map(sc => {
+        const pts = keys.map((_, i) => pointAt(100, i, sc).join(',')).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+      }).join('');
+
+      const axesLines = keys.map((_, i) => {
+        const [x, y] = pointAt(100, i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+      }).join('');
+
+      const coords = keys.map(([k], i) => pointAt(axes[k] || 50, i, 1));
+      const poly = coords.map(c => c.join(',')).join(' ');
+
+      const dots = coords.map(([x, y], i) => {
+        const k = keys[i][0];
+        const active = appState.analyticsAxis === k;
+        return `<circle onclick="appState.analyticsAxis='${k}';renderView()" cx="${x}" cy="${y}" r="${active ? 6 : 4}" fill="${active ? '#ff5c38' : '#00f0d8'}" stroke="#090a0f" stroke-width="2" class="cursor-pointer"/>`;
+      }).join('');
+
+      const labels = keys.map(([k, lbl], i) => {
+        const [x, y] = pointAt(124, i, 1);
+        const active = appState.analyticsAxis === k;
+        return `<text onclick="appState.analyticsAxis='${k}';renderView()" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="${active ? '#ff5c38' : '#cbd5e1'}" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace" class="cursor-pointer">${lbl}</text>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 280 264" class="w-full max-w-[275px] mx-auto overflow-visible">
+          ${rings}
+          ${axesLines}
+          <polygon points="${poly}" fill="rgba(0,240,216,0.2)" stroke="#00f0d8" stroke-width="2.2"/>
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    function drawMetricCurve(logs) {
+      const sample = [...logs].slice(0, 12).reverse();
+      const series = sample.length >= 2
+        ? sample.map(x => ({
+            v: appState.analyticsMetric === 'speed' ? x.sec : (appState.analyticsMetric === 'xp' ? x.xp : (x.ok ? 100 : 25)),
+            label: `${x.mod}: ${x.note}`
+          }))
+        : [
+            { v: 3.4, label: 'Sinyal #1' },
+            { v: 2.5, label: 'Sinyal #2' },
+            { v: 1.9, label: 'Sinyal #3' }
+          ];
+
+      const w = 340, h = 106, pad = 16;
+      const maxVal = Math.max(...series.map(s => s.v), 5);
+      const pts = series.map((s, idx) => {
+        const x = pad + (idx / (series.length - 1)) * (w - pad * 2);
+        const y = h - pad - (s.v / maxVal) * (h - pad * 2);
+        return { x, y, ...s };
+      });
+      const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const activePt = pts[appState.analyticsPoint ?? (pts.length - 1)] || pts[pts.length - 1];
+      const col = appState.analyticsMetric === 'speed' ? '#00f0d8' : (appState.analyticsMetric === 'xp' ? '#ffb020' : '#ff5c38');
+      const unit = appState.analyticsMetric === 'speed' ? 'sn' : (appState.analyticsMetric === 'xp' ? 'XP' : '%');
+
+      return `
+        <div class="space-y-2">
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-28 overflow-visible">
+            <path d="${dPath}" fill="none" stroke="${col}" stroke-width="2.5"/>
+            ${pts.map((p, i) => `
+              <g onclick="appState.analyticsPoint=${i};renderView()" class="cursor-pointer">
+                <circle cx="${p.x}" cy="${p.y}" r="10" fill="transparent"/>
+                <circle cx="${p.x}" cy="${p.y}" r="${activePt === p ? 5.5 : 3.5}" fill="${activePt === p ? '#ffffff' : col}"/>
+              </g>
+            `).join('')}
+          </svg>
+          <div class="px-3 py-2 border border-[#232b40] bg-[#090a0f] font-mono text-[11px] flex items-center justify-between gap-2">
+            <span class="text-slate-300 truncate">${activePt.label}</span>
+            <span style="color:${col}" class="font-black shrink-0">${activePt.v} ${unit}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadSampleTelemetry() {
+      const now = Date.now();
+      appState.xp = 360;
+      appState.streak = 5;
+      appState.bestStreak = 8;
+      appState.axes = { analytic: 86, intuition: 75, strategy: 82, speed: 80, consistency: 78 };
+      appState.iqRuns = [{
+        iq: 129,
+        percentile: 93.4,
+        accuracy: 86,
+        avgSec: 5.4,
+        cats: {
+          'Sayı Dizisi': { total: 2, right: 2 },
+          '3×3 Matris': { total: 2, right: 2 },
+          'Mantıksal Çıkarım': { total: 1, right: 1 },
+          'Oran & Hız': { total: 1, right: 1 },
+          'Kural Dönüşümü': { total: 1, right: 0 }
+        },
+        ts: now - 50000
+      }];
+      appState.archetypeResult = { primary: 'ARCHITECT', secondary: 'EXPLORER', tallies: { ARCHITECT: 3, EXPLORER: 2 } };
+      appState.logs = [
+        { id: 's1', mod: 'IQ', note: '3×3 Matris (Doğru)', ok: true, sec: 4.5, xp: 20, ts: now - 6000 },
+        { id: 's2', mod: 'Sinyal', note: 'STROOP REFLEKS x3', ok: true, sec: 1.6, xp: 45, ts: now - 16000 },
+        { id: 's3', mod: 'İkilem', note: 'RİSK / KALDIRAÇ [A]', ok: true, sec: 2.9, xp: 24, ts: now - 28000 },
+        { id: 's4', mod: 'Arketip', note: 'SİSTEM KURGUSU -> ARCHITECT', ok: true, sec: 3.7, xp: 12, ts: now - 40000 }
+      ];
+      persistState();
+      syncHeader();
+      AudioEngine.levelUp();
+      notify('+ Örnek Veri yüklendi');
+      renderView();
+    }
+
+    function resetTelemetryOnly() {
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.axes = { analytic: 54, intuition: 52, strategy: 55, speed: 51, consistency: 53 };
+      appState.logs = [];
+      appState.iqRuns = [];
+      appState.archetypeResult = null;
+      appState.analyticsPoint = null;
+      appState.analyticsBadge = null;
+      persistState();
+      syncHeader();
+      AudioEngine.click();
+      notify('Telemetri verileri sıfırlandı');
+      renderView();
+    }
+
+    function renderAnalyticsView() {
+      const av = getAvatarById(appState.profile.avatarId);
+      const list = scopedLogs();
+      const okCount = list.filter(x => x.ok).length;
+      const accPct = list.length ? Math.round((okCount / list.length) * 100) : 100;
+      const avgSpeed = list.length ? (list.reduce((a, b) => a + b.sec, 0) / list.length).toFixed(1) : '2.4';
+      const lastIq = appState.iqRuns.length ? appState.iqRuns[appState.iqRuns.length - 1].iq : '—';
+      const axDetail = AXIS_DETAILS[appState.analyticsAxis] || AXIS_DETAILS.analytic;
+
+      const breakdown = ['İkilem', 'IQ', 'Arketip', 'Sinyal'].map(m => {
+        const sub = list.filter(x => x.mod === m);
+        const hits = sub.filter(x => x.ok).length;
+        const rate = sub.length ? Math.round((hits / sub.length) * 100) : 0;
+        return { m, count: sub.length, rate };
+      });
+
+      const filteredRows = appState.analyticsFilter === 'ALL'
+        ? list
+        : list.filter(x => x.mod === appState.analyticsFilter);
+
+      return `
+        <section class="anim-enter space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#232b40] pb-4">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-5xl sm:text-7xl font-black text-[#ff5c38] leading-none">05</span>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-[#00f0d8]">TELEMETRİ & KİMLİK RAPORU • MADE BY BESTUDIO</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">ANALİZ PANELİ</h2>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+              ${[['all', 'TÜM ZAMANLAR'], ['last10', 'SON 10 HAMLE'], ['session', 'BU OTURUM']].map(([k, lbl]) => `
+                <button type="button" onclick="appState.analyticsRange='${k}';renderView()" class="px-3 py-1.5 border font-bold transition ${
+                  appState.analyticsRange === k ? 'border-[#00f0d8] bg-[#00f0d8]/20 text-[#00f0d8]' : 'border-[#232b40] bg-[#0f121b] text-slate-400 hover:text-white'
+                }">${lbl}</button>
+              `).join('')}
+              <button type="button" onclick="loadSampleTelemetry()" class="px-3 py-1.5 border border-[#00f0d8] bg-[#00f0d8]/15 text-[#00f0d8] font-extrabold">
+                + ÖRNEK VERİ
+              </button>
+              <button type="button" onclick="resetTelemetryOnly()" class="px-3 py-1.5 border border-[#ff5c38] bg-[#ff5c38]/15 text-[#ff5c38] font-extrabold">
+                SIFIRLA
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile Summary Card -->
+          <div class="border border-[#00f0d8]/40 bg-[#0f121b] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="svg-avatar-frame w-12 h-12 border border-[#00f0d8] shrink-0">${av.svg}</div>
+              <div>
+                <div class="font-mono text-sm font-black text-white">${appState.profile.nickname} <span class="text-[#00f0d8]">${av.code} ${av.title}</span></div>
+                <div class="font-mono text-[11px] text-slate-400 break-all">${appState.profile.uid} • ${appState.profile.sessionHash}</div>
+              </div>
+            </div>
+            <button type="button" onclick="openProfileModal('profile')" class="px-3.5 py-2 border border-[#ffb020] text-[#ffb020] font-mono text-xs font-extrabold">
+              PROFİLİ DÜZENLE
+            </button>
+          </div>
+
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 border border-[#232b40] bg-[#0f121b] divide-y lg:divide-y-0 lg:divide-x divide-[#232b40]">
+            <div class="p-4">
+              <div class="font-mono text-[10px] text-slate-400">SON IQ</div>
+              <div class="font-mono text-2xl sm:text-3xl font-black text-[#00f0d8] mt-1">${lastIq}</div>
+            </div>
+            <div class="p-4">
+              <div class="font-mono text-[10px] text-slate-400">ORT. HIZ</div>
+              <div class="font-mono text-2xl sm:text-3xl font-black text-[#ffb020] mt-1">${avgSpeed}sn</div>
+            </div>
+            <div class="p-4">
+              <div class="font-mono text-[10px] text-slate-400">İSABET</div>
+              <div class="font-mono text-2xl sm:text-3xl font-black text-[#00f0d8] mt-1">%${accPct}</div>
+            </div>
+            <div class="p-4">
+              <div class="font-mono text-[10px] text-slate-400">XP / SERİ</div>
+              <div class="font-mono text-2xl sm:text-3xl font-black text-[#ff5c38] mt-1">${appState.xp} <span class="text-xs text-slate-400">/ ${appState.bestStreak}</span></div>
+            </div>
+          </div>
+
+          <!-- Radar + Metric Curve + Module Breakdown Bars -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="border border-[#232b40] bg-[#0f121b] p-4 sm:p-5 space-y-3">
+              <div class="font-mono text-xs font-extrabold text-[#00f0d8]">// 5 EKSENLİ RADAR (EKSENE TIKLA)</div>
+              ${drawRadar(appState.axes)}
+              <div class="p-3 border border-[#232b40] bg-[#090a0f] font-mono text-xs space-y-1">
+                <div class="text-[#ff5c38] font-bold">${axDetail.title}: %${appState.axes[appState.analyticsAxis]}</div>
+                <div class="text-[11px] text-slate-300">${axDetail.note}</div>
+              </div>
+            </div>
+
+            <div class="border border-[#232b40] bg-[#0f121b] p-4 sm:p-5 space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span class="font-extrabold text-[#ff5c38]">// METRİK EĞRİSİ</span>
+                  <div class="flex gap-1">
+                    ${[['speed', 'HIZ'], ['acc', 'İSABET'], ['xp', 'XP']].map(([m, lbl]) => `
+                      <button type="button" onclick="appState.analyticsMetric='${m}';appState.analyticsPoint=null;renderView()" class="px-2 py-1 border text-[10px] font-bold ${
+                        appState.analyticsMetric === m ? 'border-[#ff5c38] bg-[#ff5c38]/20 text-[#ff5c38]' : 'border-[#232b40] text-slate-400'
+                      }">${lbl}</button>
+                    `).join('')}
+                  </div>
+                </div>
+                ${drawMetricCurve(list)}
+              </div>
+
+              <div class="space-y-2.5 pt-3 border-t border-[#232b40]">
+                <div class="font-mono text-[11px] font-bold text-[#00f0d8]">MODÜL İSABET ÇUBUKLARI</div>
+                <div class="space-y-2 font-mono text-[11px]">
+                  ${breakdown.map(b => `
+                    <div>
+                      <div class="flex justify-between text-slate-300 mb-1">
+                        <span>${b.m} (${b.count} kayıt)</span>
+                        <span class="text-[#ffb020] font-bold">%${b.rate}</span>
+                      </div>
+                      <div class="h-1.5 bg-[#090a0f] border border-[#232b40]">
+                        <div class="h-full bg-[#00f0d8]" style="width:${b.rate}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="border border-[#232b40] bg-[#0f121b] p-4 sm:p-5 space-y-3">
+            <div class="font-mono text-xs font-extrabold text-[#ffb020]">// BAŞARIMLAR (${ACHIEVEMENTS.filter(a => a.val(appState) >= a.goal).length}/${ACHIEVEMENTS.length})</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              ${ACHIEVEMENTS.map(a => {
+                const current = a.val(appState);
+                const done = current >= a.goal;
+                const pct = Math.min(100, Math.round((current / a.goal) * 100));
+                return `
+                  <button type="button" onclick="appState.analyticsBadge=(appState.analyticsBadge==='${a.id}'?null:'${a.id}');renderView()"
+                    class="p-3 border text-left font-mono transition ${done ? 'border-[#00f0d8] bg-[#00f0d8]/12 text-white' : 'border-[#232b40] bg-[#090a0f] text-slate-500'}">
+                    <div class="text-lg">${a.icon}</div>
+                    <div class="text-xs font-extrabold mt-1 truncate">${a.title}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">${Math.min(a.goal, current)}/${a.goal}</div>
+                    <div class="h-1 bg-[#141926] mt-1.5"><div class="h-full ${done ? 'bg-[#00f0d8]' : 'bg-[#ff5c38]'}" style="width:${pct}%"></div></div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${appState.analyticsBadge ? (() => {
+              const found = ACHIEVEMENTS.find(x => x.id === appState.analyticsBadge);
+              return `<div class="p-3 border border-[#00f0d8]/50 bg-[#090a0f] font-mono text-xs text-[#00f0d8]">${found.icon} ${found.title}: ${found.desc} (${found.val(appState)}/${found.goal})</div>`;
+            })() : ''}
+          </div>
+
+          <!-- Live Decision Log -->
+          <div class="border border-[#232b40] bg-[#0f121b] p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span class="font-extrabold text-white">// CANLI HAMLE KAYDI</span>
+              <div class="flex flex-wrap gap-1">
+                ${['ALL', 'İkilem', 'IQ', 'Arketip', 'Sinyal'].map(f => `
+                  <button type="button" onclick="appState.analyticsFilter='${f}';renderView()" class="px-2.5 py-1 border text-[10px] font-bold ${
+                    appState.analyticsFilter === f ? 'border-[#00f0d8] bg-[#00f0d8]/20 text-[#00f0d8]' : 'border-[#232b40] text-slate-400'
+                  }">${f === 'ALL' ? 'HEPSİ' : f.toUpperCase()}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${filteredRows.length ? `
+              <div class="max-h-52 overflow-y-auto divide-y divide-[#232b40] border border-[#232b40] bg-[#090a0f] font-mono text-xs">
+                ${filteredRows.map(r => `
+                  <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="px-1.5 py-0.5 text-[10px] font-black ${r.ok ? 'bg-[#00f0d8]/20 text-[#00f0d8]' : 'bg-[#ff5c38]/20 text-[#ff5c38]'}">${r.mod}</span>
+                      <span class="text-slate-200 truncate">${r.note}</span>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0 text-[11px]">
+                      <span class="text-slate-400">${r.sec}sn</span>
+                      <span class="text-[#ffb020] font-bold">+${r.xp} XP</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="p-5 border border-[#232b40] bg-[#090a0f] font-mono text-xs text-slate-400 text-center">
+                Henüz kayıt yok. Bir modülde hamle yap veya "+ ÖRNEK VERİ" butonuna tıkla.
+              </div>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 13. PINNED ACTION BAR & MAIN RENDER LOOP
+    // =========================================================================
+    function renderPinnedBar() {
+      const status = document.getElementById('pinnedStatus');
+      const actions = document.getElementById('pinnedActions');
+      const credit = `<span class="text-[#ffb020] hidden md:inline">• Made by BeStudio</span>`;
+
+      if (appState.activeModule === 'dilemma') {
+        if (appState.dilemmaChoice) {
+          status.innerHTML = `<span class="text-[#00f0d8] font-black">CEVAP ALINDI</span> • İLERLE / SONRAKİ → ile devam et ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="advanceDilemma()" class="px-4 py-2 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs font-black uppercase">İLERLE / SONRAKİ →</button>`;
+        } else {
+          status.innerHTML = `<span class="text-[#00f0d8] font-extrabold">01 İKİLEM</span> • A veya B seç ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="advanceDilemma()" class="px-3.5 py-2 border border-[#00f0d8]/70 bg-[#00f0d8]/15 text-[#00f0d8] font-mono text-xs font-extrabold">🎲 YENİ</button>`;
+        }
+        return;
+      }
+
+      if (appState.activeModule === 'iq') {
+        if (!appState.iqInProgress) {
+          status.innerHTML = `<span class="text-[#ff5c38] font-extrabold">02 BİLİŞSEL IQ</span> • Yeni set başlat ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="startIqTest(true)" class="px-4 py-2 bg-[#ff5c38] hover:bg-[#ff7354] text-[#090a0f] font-mono text-xs font-black uppercase">BAŞLAT →</button>`;
+        } else if (appState.iqFeedback) {
+          status.innerHTML = `<span class="${appState.iqFeedback.ok ? 'text-[#00f0d8]' : 'text-[#ff5c38]'} font-black">${appState.iqFeedback.ok ? 'DOĞRU' : 'KAYDEDİLDİ'}</span> • İLERLE / SONRAKİ → ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="advanceIq()" class="px-4 py-2 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs font-black uppercase">${appState.iqFeedback.lastOne ? 'SONUCU GÖR →' : 'İLERLE / SONRAKİ →'}</button>`;
+        } else {
+          status.innerHTML = `<span class="text-[#ff5c38] font-extrabold">IQ ${appState.iqIndex + 1}/${appState.iqBatch.length}</span> • Bir seçenek seç ${credit}`;
+          actions.innerHTML = '';
+        }
+        return;
+      }
+
+      if (appState.activeModule === 'archetype') {
+        if (appState.archetypeResult) {
+          status.innerHTML = `<span class="text-[#ffb020] font-black">ARKETİP TAMAM</span> ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="resetArchetypeRun()" class="px-4 py-2 bg-[#ffb020] text-[#090a0f] font-mono text-xs font-black uppercase">YENİDEN →</button>`;
+        } else {
+          status.innerHTML = `<span class="text-[#ffb020] font-extrabold">03 ARKETİP</span> • Adım ${appState.archIndex + 1}/${appState.archDeck.length} ${credit}`;
+          actions.innerHTML = '';
+        }
+        return;
+      }
+
+      if (appState.activeModule === 'signal') {
+        if (appState.signalGameOver) {
+          status.innerHTML = `<span class="text-[#ff5c38] font-black">SİNYAL BİTTİ</span> ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="restartSignal()" class="px-4 py-2 bg-[#ff5c38] text-[#090a0f] font-mono text-xs font-black uppercase">YENİDEN →</button>`;
+        } else if (appState.signalFeedback) {
+          status.innerHTML = `<span class="${appState.signalFeedback.ok ? 'text-[#00f0d8]' : 'text-[#ff5c38]'} font-black">${appState.signalFeedback.ok ? 'İSABET' : 'KAYDEDİLDİ'}</span> • İLERLE / SONRAKİ → ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="advanceSignal()" class="px-4 py-2 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs font-black uppercase">İLERLE / SONRAKİ →</button>`;
+        } else {
+          status.innerHTML = `<span class="text-[#00f0d8] font-extrabold">04 SİNYAL</span> • Kombo x${appState.signalCombo} ${credit}`;
+          actions.innerHTML = `<button type="button" onclick="advanceSignal()" class="px-3.5 py-2 border border-[#232b40] hover:border-[#00f0d8] text-slate-200 font-mono text-xs font-bold">ATLA →</button>`;
+        }
+        return;
+      }
+
+      status.innerHTML = `<span class="text-[#ff5c38] font-extrabold">05 ANALİZ</span> • Canlı telemetri aktif ${credit}`;
+      actions.innerHTML = `<button type="button" onclick="setModule('dilemma')" class="px-4 py-2 bg-[#00f0d8] hover:bg-[#3bf7e4] text-[#090a0f] font-mono text-xs font-black uppercase">İKİLEME DÖN →</button>`;
+    }
+
+    function renderView() {
+      if (applyOnboardingVisibility()) return;
+
+      const mainEl = document.getElementById('appMain');
+      if (appState.activeModule === 'dilemma') mainEl.innerHTML = renderDilemmaView();
+      else if (appState.activeModule === 'iq') mainEl.innerHTML = renderIqView();
+      else if (appState.activeModule === 'archetype') mainEl.innerHTML = renderArchetypeView();
+      else if (appState.activeModule === 'signal') mainEl.innerHTML = renderSignalView();
+      else if (appState.activeModule === 'analytics') mainEl.innerHTML = renderAnalyticsView();
+
+      document.querySelectorAll('.mod-tab').forEach(btn => {
+        const active = btn.dataset.tab === appState.activeModule;
+        btn.className = active
+          ? 'mod-tab py-2.5 px-4 sm:px-3 text-left transition bg-[#00f0d8]/12 border-b-2 border-[#00f0d8]'
+          : 'mod-tab py-2.5 px-4 sm:px-3 text-left transition hover:bg-[#0f121b] border-b-2 border-transparent';
+      });
+
+      renderPinnedBar();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      persistState();
+      syncHeader();
+      applyOnboardingVisibility();
+      renderView();
+    });
+  </script>
+</body>
+</html>
+```
